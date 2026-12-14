@@ -1,0 +1,48 @@
+/*
+ * 전역 기본 스타일과 반응형 토큰
+ * 모바일 디자인이 확정되기 전이라 sm·md·lg 값은 임시값입니다. 확정되면 아래 값만 수정합니다.
+ */
+
+@layer base {
+  :root {
+    /* 좌우 최소 여백: 화면이 좁을 때 쓰는 값. 넓은 화면에서는 --spacing-gutter 계산값이 적용됩니다. */
+    --gutter-min: 20px;
+    /* 섹션 상하 여백 (PC 160px = Figma spacing/section) */
+    --spacing-section: 80px;
+
+    @variant md {
+      --gutter-min: 40px;
+      --spacing-section: 120px;
+    }
+
+    @variant lg {
+      --gutter-min: 64px;
+      --spacing-section: 160px;
+    }
+
+    @variant xl {
+      --gutter-min: 80px;
+    }
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-default font-sans text-body-s text-primary antialiased;
+    /* 한글 단어 단위 줄바꿈, 긴 영문·URL은 넘치지 않게 끊습니다. */
+    word-break: keep-all;
+    overflow-wrap: break-word;
+  }
+
+  ::selection {
+    @apply bg-accent-subtle text-primary;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent-500);
+    outline-offset: 2px;
+  }
+}

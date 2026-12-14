@@ -1,0 +1,23 @@
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	// Cloudflare Workers 배포 설정 (@opennextjs/cloudflare)
+	"main": ".open-next/worker.js",
+	"name": "leese-homepage-template",
+	"compatibility_date": "2026-12-14",
+	"compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+	"assets": {
+		"directory": ".open-next/assets",
+		"binding": "ASSETS"
+	},
+	"services": [
+		{
+			// 자기 참조 서비스 바인딩: service 값은 위 name과 같아야 합니다.
+			"binding": "WORKER_SELF_REFERENCE",
+			"service": "leese-homepage-template"
+		}
+	]
+	// 운영 단계에서 필요할 때 추가합니다.
+	// - R2 증분 캐시(ISR): https://opennext.js.org/cloudflare/caching
+	// - 이미지 최적화(IMAGES 바인딩): https://opennext.js.org/cloudflare/howtos/image
+	// - D1(게시물·문의 데이터), R2(첨부파일) 바인딩
+}
