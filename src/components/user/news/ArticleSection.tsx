@@ -6,7 +6,7 @@
  *
  * - 제목이 페이지의 h1입니다(상단 비주얼 없음). 본문 소제목은 h2입니다.
  * - 본문은 Tiptap JSON을 서버에서 그립니다(lib/rich-text). 본문이 없으면 안내 문구를 보여 줍니다.
- * - 대표 이미지(썸네일)가 없으면 이미지 영역을 그리지 않습니다.
+ * - 대표 이미지(썸네일)가 없거나 본문에 같은 이미지가 있으면(본문 이미지를 썸네일로 쓴 글) 이미지 영역을 그리지 않습니다.
  * - 애니메이션 없음(사용자 요청으로 Figma 주석의 Head group 효과를 제거했습니다).
  */
 import Image from "next/image";
@@ -15,7 +15,7 @@ import { Button } from "@/components/common/Button";
 import { FileRow } from "@/components/user/FileRow";
 import { formatNewsDate, getCategoryLabel, type NewsListItem, type NewsPost } from "@/constants/news";
 import { USER_ROUTES } from "@/constants/routes";
-import { RichText } from "@/lib/rich-text";
+import { RichText, richTextImages } from "@/lib/rich-text";
 import { isMediaUrl } from "@/lib/upload";
 
 export interface ArticleSectionProps {
@@ -30,6 +30,7 @@ const TITLE_ID = "news-article-title";
 
 export function ArticleSection({ post, prev, next }: ArticleSectionProps) {
   const categoryLabel = getCategoryLabel(post.category);
+  const cover = post.image && !richTextImages(post.body).includes(post.image) ? post.image : null;
 
   return (
     <article aria-labelledby={TITLE_ID} className="px-gutter pt-12 pb-section md:pt-20 lg:pt-30">
@@ -73,13 +74,13 @@ export function ArticleSection({ post, prev, next }: ArticleSectionProps) {
 
         {/* Body */}
         <div className="flex flex-col gap-6 md:gap-8">
-          {post.image && (
+          {cover && (
             <div className="relative aspect-video overflow-hidden rounded-2xl bg-muted">
               <Image
-                src={post.image}
+                src={cover}
                 alt=""
                 fill
-                unoptimized={isMediaUrl(post.image)}
+                unoptimized={isMediaUrl(cover)}
                 sizes="(min-width: 1024px) 960px, 100vw"
                 className="object-cover"
               />

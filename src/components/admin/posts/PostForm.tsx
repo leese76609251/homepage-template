@@ -13,6 +13,7 @@
  * - 저장하지 않고 나가려 하면 확인합니다(useUnsavedChangesGuard).
  * - 이미지·첨부파일은 고르는 즉시 R2에 올라가고(lib/admin/upload-client), 글에는 주소만 저장합니다.
  *   올리는 동안에는 저장 버튼을 잠급니다.
+ * - 썸네일을 정하지 않으면 본문의 첫 번째 이미지를 씁니다(lib/post의 resolveThumbnail).
  */
 import dynamic from "next/dynamic";
 import Link from "next/link";
@@ -29,7 +30,7 @@ import { NEWS_CATEGORIES, NEWS_STATUSES } from "@/constants/news";
 import { ADMIN_ROUTES, USER_ROUTES } from "@/constants/routes";
 import type { PostEditData } from "@/lib/admin/posts";
 import { uploadFile } from "@/lib/admin/upload-client";
-import { POST_LIMITS } from "@/lib/post";
+import { POST_LIMITS, resolveThumbnail, thumbnailCandidates, toThumbnailChoice, type ThumbnailChoice } from "@/lib/post";
 import type { UploadedFile, UploadKind } from "@/lib/upload";
 import { AttachmentsField } from "./AttachmentsField";
 import { ThumbnailField } from "./ThumbnailField";
@@ -55,14 +56,15 @@ const SAVE_BUTTON_CLASS = "disabled:pointer-events-none disabled:opacity-40";
 const cardClass = "flex flex-col gap-4 rounded-2xl bg-default p-5 md:p-6";
 
 interface PostMedia {
-  thumbnail: string | null;
+  /** 직접 정한 썸네일. null이면 본문의 첫 번째 이미지 */
+  thumbnail: ThumbnailChoice | null;
   files: UploadedFile[];
 }
 
 /** 입력칸이 아닌 값(본문·썸네일·첨부파일)을 폼 데이터에 더합니다. */
 function withContent(data: FormData, body: string, media: PostMedia) {
   data.set("body", body);
-  data.set("thumbnail", media.thumbnail ?? "");
+  data.set("thumbnail", resolveThumbnail(media.thumbnail, thumbnailCandidates(body)) ?? "");
   data.set("attachments", JSON.stringify(media.files.map((file) => file.url)));
   return data;
 }
@@ -78,7 +80,11 @@ export function PostForm({ post, today, savedMessage }: PostFormProps) {
   const formRef = useRef<HTMLFormElement>(null);
   const bodyRef = useRef(post?.body ?? "");
   // 올리기가 동시에 끝나도 서로 덮어쓰지 않도록 최신 값은 ref에 두고, 화면은 state로 그립니다.
-  const [media, setMedia] = useState<PostMedia>({ thumbnail: post?.thumbnail ?? null, files: post?.attachments ?? [] });
+  const [bodyImages, setBodyImages] = useState(() => thumbnailCandidates(post?.body));
+  const [media, setMedia] = useState<PostMedia>({
+    thumbnail: toThumbnailChoice(post?.thumbnail ?? null, bodyImages),
+    files: post?.attachments ?? [],
+  });
   const mediaRef = useRef(media);
   const [uploading, setUploading] = useState(0);
   const baselineRef = useRef<string | null>(null);
@@ -103,6 +109,13 @@ export function PostForm({ post, today, savedMessage }: PostFormProps) {
 
   const recompute = () => {
     if (baselineRef.current !== null) setDirty(currentSnapshot() !== baselineRef.current);
+  };
+
+  const updateBody = (json: string) => {
+    bodyRef.current = json;
+    const images = thumbnailCandidates(json);
+    // 이미지가 그대로면(글자만 고침) 같은 배열을 돌려줘 화면을 다시 그리지 않습니다.
+    setBodyImages((prev) => (prev.join() === images.join() ? prev : images));
   };
 
   const updateMedia = (change: Partial<PostMedia>) => {
@@ -238,11 +251,11 @@ export function PostForm({ post, today, savedMessage }: PostFormProps) {
               uploadImage={(file) => upload("image", file)}
               onReady={(json) => {
                 // 편집기가 정리한 본문을 기준으로 삼아, 열자마자 '변경됨'이 되지 않게 합니다.
-                bodyRef.current = json;
+                updateBody(json);
                 baselineRef.current = currentSnapshot();
               }}
               onChange={(json) => {
-                bodyRef.current = json;
+                updateBody(json);
                 recompute();
               }}
             />
@@ -294,10 +307,13 @@ export function PostForm({ post, today, savedMessage }: PostFormProps) {
               <h2 id="post-thumbnail-title" className="text-title-2 text-primary">
                 썸네일 이미지
               </h2>
-              <p className="text-caption text-tertiary">목록 카드와 공유 미리보기(OG 이미지)에 사용됩니다.</p>
+              <p className="text-caption text-tertiary">
+                목록 카드와 공유 미리보기(OG 이미지)에 사용됩니다. 정하지 않으면 본문의 첫 번째 이미지를 사용합니다.
+              </p>
             </div>
             <ThumbnailField
-              value={media.thumbnail}
+              choice={media.thumbnail}
+              bodyImages={bodyImages}
               upload={(file) => upload("image", file)}
               onChange={(thumbnail) => updateMedia({ thumbnail })}
               error={errors.thumbnail}

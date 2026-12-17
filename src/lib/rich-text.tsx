@@ -3,6 +3,7 @@
  *
  *   <RichText doc={post.body} />
  *   richTextToPlain(post.body, 160)   메타 설명 등 글자만 필요할 때
+ *   richTextImages(post.body)         본문 이미지 주소 목록 (나오는 순서, 중복 없음)
  *
  * 지원 범위(관리자 편집기와 같음): paragraph · heading(2·3) · bulletList/orderedList · listItem · image · hardBreak
  *   글자 꾸밈: bold · italic · underline · link
@@ -50,6 +51,17 @@ export function richTextToPlain(doc: RichTextNode | null, maxLength?: number): s
   walk(doc);
   const text = parts.join("").replace(/\s+/g, " ").trim();
   return maxLength && text.length > maxLength ? `${text.slice(0, maxLength).trimEnd()}…` : text;
+}
+
+/** 본문에 들어간 이미지 주소를 나오는 순서대로 모읍니다(중복 제외). */
+export function richTextImages(doc: RichTextNode | null): string[] {
+  const images = new Set<string>();
+  const walk = (node: RichTextNode) => {
+    if (node.type === "image" && typeof node.attrs?.src === "string") images.add(node.attrs.src);
+    node.content?.forEach(walk);
+  };
+  if (doc) walk(doc);
+  return [...images];
 }
 
 function safeHref(value: unknown): string | null {
