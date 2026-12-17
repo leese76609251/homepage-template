@@ -18,8 +18,8 @@ export interface SectionTitleProps {
   title: ReactNode;
   description?: ReactNode;
   theme?: "light" | "dark";
-  /** 제목 태그 (기본 h2) */
-  as?: "h2" | "h3";
+  /** 제목 태그 (기본 h2). Sub Visual이 없는 페이지의 첫 제목은 h1로 지정합니다. */
+  as?: "h1" | "h2" | "h3";
   id?: string;
   /** 제목 묶음·설명을 group 자식(RevealItem)으로 만듭니다. Reveal preset="group" 안에서만 사용 */
   staggered?: boolean;

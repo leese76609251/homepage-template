@@ -7,9 +7,10 @@
  * up-crop | y 20px → 0, 부모 overflow: hidden (Reveal이 감싸는 요소를 자동으로 만듭니다)
  * marquee | CSS 전용 → styles/motion.css
  *
- * 프리셋  | 효과
- * single  | up + fade-in (요소 자신)
- * group   | up + fade-in (자식 RevealItem에 stagger 0.1s)
+ * 프리셋   | 효과
+ * single   | up + fade-in (요소 자신)
+ * group    | up + fade-in (자식 RevealItem에 stagger 0.1s)
+ * parallax | 배경이 앞의 내용보다 30% 느리게 이동 → <Parallax> (스크롤 위치 연동이라 Reveal이 아닌 별도 컴포넌트)
  *
  * 커스텀 조합은 '+'로 연결합니다: effect="up-crop+fade-in"
  */

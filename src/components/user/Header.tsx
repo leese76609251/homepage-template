@@ -17,8 +17,8 @@ import { Logo } from "@/components/common/Logo";
 import { USER_NAV, USER_ROUTES } from "@/constants/routes";
 import { cn } from "@/lib/cn";
 
-/** 상단 어두운 비주얼이 없어 처음부터 Light 헤더를 쓰는 경로 (예: 뉴스 상세) */
-const SOLID_ROUTES = [/^\/news\/[^/]+$/];
+/** 상단 어두운 비주얼이 없어 처음부터 Light 헤더를 쓰는 경로 (회사소개, 뉴스 상세) */
+const SOLID_ROUTES = [/^\/about$/, /^\/news\/[^/]+$/];
 
 /** 페이지가 조금이라도 스크롤되었는지 (서버 렌더링에서는 false) */
 function subscribeScroll(callback: () => void) {

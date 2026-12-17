@@ -7,6 +7,7 @@
  * - Stats·Strengths·Capabilities(trigger: scope): 제목 group order 1 → 목록·이미지 order 2
  * - Stats 숫자는 슬롯머신 효과(slotOrder 2)
  */
+import Image from "next/image";
 import { ImagePlaceholder } from "@/components/common/ImagePlaceholder";
 import { SectionTitle } from "@/components/user/SectionTitle";
 import { StatItem } from "@/components/user/StatItem";
@@ -36,7 +37,13 @@ export function ServiceContent({ field }: { field: ServiceField }) {
           </RevealItem>
         </Reveal>
         <Reveal order={2}>
-          <ImagePlaceholder label={overview.imageLabel} className="aspect-4/3 rounded-2xl md:aspect-9/4" />
+          {overview.image ? (
+            <div className="relative aspect-4/3 overflow-hidden rounded-2xl md:aspect-9/4">
+              <Image src={overview.image} alt="" fill sizes="100vw" className="object-cover" />
+            </div>
+          ) : (
+            <ImagePlaceholder label={overview.imageLabel} className="aspect-4/3 rounded-2xl md:aspect-9/4" />
+          )}
         </Reveal>
       </MotionScope>
 

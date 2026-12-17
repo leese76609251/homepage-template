@@ -6,6 +6,7 @@
  *   Figma 주석                      코드
  *   preset: single, order: 2   →  <Reveal preset="single" order={2}>
  *   preset: group, order: 3    →  <Reveal preset="group" order={3}><RevealItem/>…</Reveal>
+ *   preset: parallax           →  <Parallax>  (Parallax.tsx, 본문 중간 이미지는 placement="inline")
  *   effect: up-crop, order: 1  →  <Reveal effect="up-crop" order={1}>
  *   effect: up + fade-in       →  <Reveal effect="up+fade-in">
  *   trigger: self              →  <Reveal trigger="self">  (order 무시, 단독 재생)

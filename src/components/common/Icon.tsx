@@ -15,8 +15,6 @@ import ArrowForward from "@material-design-icons/svg/filled/arrow_forward.svg";
 import Article from "@material-design-icons/svg/filled/article.svg";
 import Assessment from "@material-design-icons/svg/filled/assessment.svg";
 import AttachFile from "@material-design-icons/svg/filled/attach_file.svg";
-import Build from "@material-design-icons/svg/filled/build.svg";
-import CalendarToday from "@material-design-icons/svg/filled/calendar_today.svg";
 import Check from "@material-design-icons/svg/filled/check.svg";
 import ChevronLeft from "@material-design-icons/svg/filled/chevron_left.svg";
 import ChevronRight from "@material-design-icons/svg/filled/chevron_right.svg";
@@ -24,9 +22,7 @@ import Close from "@material-design-icons/svg/filled/close.svg";
 import Dashboard from "@material-design-icons/svg/filled/dashboard.svg";
 import Delete from "@material-design-icons/svg/filled/delete.svg";
 import Description from "@material-design-icons/svg/filled/description.svg";
-import DesktopWindows from "@material-design-icons/svg/filled/desktop_windows.svg";
 import Edit from "@material-design-icons/svg/filled/edit.svg";
-import ExpandLess from "@material-design-icons/svg/filled/expand_less.svg";
 import ExpandMore from "@material-design-icons/svg/filled/expand_more.svg";
 import FileDownload from "@material-design-icons/svg/filled/file_download.svg";
 import FormatBold from "@material-design-icons/svg/filled/format_bold.svg";
@@ -35,19 +31,12 @@ import FormatListBulleted from "@material-design-icons/svg/filled/format_list_bu
 import FormatUnderlined from "@material-design-icons/svg/filled/format_underlined.svg";
 import Image from "@material-design-icons/svg/filled/image.svg";
 import Link from "@material-design-icons/svg/filled/link.svg";
-import Lock from "@material-design-icons/svg/filled/lock.svg";
 import Logout from "@material-design-icons/svg/filled/logout.svg";
 import Mail from "@material-design-icons/svg/filled/mail.svg";
 import Menu from "@material-design-icons/svg/filled/menu.svg";
-import NorthEast from "@material-design-icons/svg/filled/north_east.svg";
 import OpenInNew from "@material-design-icons/svg/filled/open_in_new.svg";
-import People from "@material-design-icons/svg/filled/people.svg";
 import Search from "@material-design-icons/svg/filled/search.svg";
-import Straighten from "@material-design-icons/svg/filled/straighten.svg";
 import VerifiedUser from "@material-design-icons/svg/filled/verified_user.svg";
-import Videocam from "@material-design-icons/svg/filled/videocam.svg";
-import Visibility from "@material-design-icons/svg/filled/visibility.svg";
-import WifiTethering from "@material-design-icons/svg/filled/wifi_tethering.svg";
 
 const ICONS = {
   add: Add,
@@ -55,8 +44,6 @@ const ICONS = {
   article: Article,
   assessment: Assessment,
   attach_file: AttachFile,
-  build: Build,
-  calendar_today: CalendarToday,
   check: Check,
   chevron_left: ChevronLeft,
   chevron_right: ChevronRight,
@@ -64,9 +51,7 @@ const ICONS = {
   dashboard: Dashboard,
   delete: Delete,
   description: Description,
-  desktop_windows: DesktopWindows,
   edit: Edit,
-  expand_less: ExpandLess,
   expand_more: ExpandMore,
   file_download: FileDownload,
   format_bold: FormatBold,
@@ -75,19 +60,12 @@ const ICONS = {
   format_underlined: FormatUnderlined,
   image: Image,
   link: Link,
-  lock: Lock,
   logout: Logout,
   mail: Mail,
   menu: Menu,
-  north_east: NorthEast,
   open_in_new: OpenInNew,
-  people: People,
   search: Search,
-  straighten: Straighten,
   verified_user: VerifiedUser,
-  videocam: Videocam,
-  visibility: Visibility,
-  wifi_tethering: WifiTethering,
 } as const;
 
 export type IconName = keyof typeof ICONS;

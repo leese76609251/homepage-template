@@ -12,8 +12,8 @@
  * - 드래그는 마우스 기준입니다. 터치에서는 세로 스크롤을 막지 않도록 탭(클릭)으로 바꿉니다.
  */
 import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState, type KeyboardEvent } from "react";
+import Image from "next/image";
 import { motion, useAnimate, useReducedMotion, type PanInfo } from "motion/react";
-import { ImagePlaceholder } from "@/components/common/ImagePlaceholder";
 import { cn } from "@/lib/cn";
 import { RevealItem } from "@/lib/motion";
 
@@ -22,6 +22,8 @@ export interface HistoryEntry {
   /** '\n'은 줄바꿈으로 표시됩니다. */
   title: string;
   description: string;
+  /** 이미지 경로 (권장 1200×760 이상) */
+  image: string;
 }
 
 /** 드래그로 연도를 넘길 최소 이동 거리(px) */
@@ -219,12 +221,23 @@ export function HistorySlider({ entries }: HistorySliderProps) {
             </h3>
             <p className="min-h-[2lh] text-body-s text-secondary md:text-body-m">{current.description}</p>
           </div>
-          {/* TODO: 연도별 이미지가 준비되면 next/image로 교체합니다. */}
-          <ImagePlaceholder
-            label="연혁 이미지 (560×380)"
-            className="aspect-3/2 rounded-2xl lg:aspect-auto lg:h-[380px]"
-          />
         </motion.div>
+        {/* 연도별 이미지: 모두 겹쳐 두고 선택 연도만 보이게(전환할 때 빈 화면이 보이지 않도록) */}
+        <div className="relative aspect-3/2 overflow-hidden rounded-2xl lg:aspect-auto lg:h-[380px]">
+          {entries.map((entry, index) => (
+            <Image
+              key={entry.year}
+              src={entry.image}
+              alt=""
+              fill
+              sizes="(min-width: 1024px) 58vw, 100vw"
+              className={cn(
+                "object-cover transition-opacity duration-300 ease-motion motion-reduce:transition-none",
+                index === active ? "opacity-100" : "opacity-0",
+              )}
+            />
+          ))}
+        </div>
       </RevealItem>
     </>
   );

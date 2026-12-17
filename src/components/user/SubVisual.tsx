@@ -1,16 +1,18 @@
 /**
  * 서브페이지 상단 비주얼 — Figma 'Sub Visual' (회사소개·서비스소개·ESG·뉴스·문의하기 공통)
  *
- *   <SubVisual title="회사소개" description="산업의 내일을 함께 만드는 …" image="/images/about/visual.jpg" />
+ *   <SubVisual title="회사소개" description="산업의 내일을 함께 만드는 …" image="/images/about/sub-visual.webp" />
  *
  * - 페이지의 h1을 겸합니다. 이 컴포넌트를 쓰는 페이지에는 별도 h1을 두지 않습니다.
  * - Header(투명·어두운 테마)가 위에 겹치므로 상단 여백(pt-header)을 포함합니다.
  * - image가 없으면 Figma 자리 표시와 같은 어두운 배경(bg-inverse-subtle)만 보입니다.
+ * - 배경 이미지는 스크롤할 때 글자보다 느리게 움직입니다(Figma 주석 'preset: parallax'). 속도는 lib/motion/config.ts의 MOTION_PARALLAX_AMOUNT.
  * - 브레드크럼은 HOME / {title}입니다. 중간 단계가 필요하면 breadcrumb로 넘깁니다.
  */
 import Image from "next/image";
 import Link from "next/link";
 import { USER_ROUTES } from "@/constants/routes";
+import { Parallax } from "@/lib/motion";
 
 export interface SubVisualProps {
   title: string;
@@ -24,7 +26,11 @@ export interface SubVisualProps {
 export function SubVisual({ title, description, image, breadcrumb = [] }: SubVisualProps) {
   return (
     <div className="relative isolate flex min-h-[400px] flex-col justify-end overflow-hidden bg-inverse-subtle px-gutter pt-header pb-16 md:min-h-[480px] md:pb-20 lg:h-[560px] lg:pb-24">
-      {image && <Image src={image} alt="" fill preload sizes="100vw" className="-z-20 object-cover" />}
+      {image && (
+        <Parallax className="-z-20">
+          <Image src={image} alt="" fill preload sizes="100vw" className="object-cover" />
+        </Parallax>
+      )}
       {/* Dim: 위 80% → 아래 10% 블랙 (Header·글자 대비 확보) */}
       <div aria-hidden className="absolute inset-0 -z-10 bg-linear-to-b from-gray-950/80 to-gray-950/10" />
 

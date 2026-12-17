@@ -13,16 +13,15 @@ const notoSansKr = Noto_Sans_KR({
   preload: false, // 한글 글리프는 unicode-range로 필요한 조각만 내려받습니다.
 });
 
-// 제목 폰트: NEXON Lv1 Gothic (Figma Text Styles: Display/1, Heading/1~2 Bold 700 / Heading/3~4 Regular 400)
+// 제목 폰트: NEXON Lv1 Gothic (Figma Text Styles: Display/1, Heading/1~4 모두 Bold 700)
 // 파일: src/app/fonts (설치본 TTF → woff2 변환). 사용: font-heading 또는 text-display-*, text-heading-*
 const nexonLv1Gothic = localFont({
   src: [
-    { path: "./fonts/NEXONLv1Gothic-Regular.woff2", weight: "400", style: "normal" },
     { path: "./fonts/NEXONLv1Gothic-Bold.woff2", weight: "700", style: "normal" },
   ],
   variable: "--font-nexon-lv1-gothic",
   display: "swap",
-  preload: false, // 한글 전체 글리프(각 약 400KB)라 첫 화면 리소스와 경쟁하지 않도록 미리 받지 않습니다.
+  preload: false, // 한글 전체 글리프(약 400KB)라 첫 화면 리소스와 경쟁하지 않도록 미리 받지 않습니다.
 });
 
 export const metadata: Metadata = {
