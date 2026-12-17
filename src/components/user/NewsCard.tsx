@@ -1,0 +1,53 @@
+/**
+ * 뉴스 카드 — Figma 'News Card' (썸네일 16:10 + 카테고리 + 제목 + 날짜)
+ * 메인 News · 뉴스 목록 · 뉴스 상세 '다른 소식'에서 씁니다.
+ * Reveal preset="group" as="ul" 안에서 <li>로 렌더링됩니다.
+ *
+ *   <Reveal as="ul" preset="group" order={2}>
+ *     {posts.map((post) => <NewsCard key={post.id} post={post} />)}
+ *   </Reveal>
+ *
+ * - headingLevel: 카드 제목 태그. 섹션 제목(h2) 아래면 h3(기본), 페이지 제목(h1) 바로 아래면 h2.
+ * - animated={false}: 애니메이션 없이 일반 <li>로 렌더링합니다(Reveal group 밖에서 쓸 때).
+ */
+import Image from "next/image";
+import Link from "next/link";
+import { USER_ROUTES } from "@/constants/routes";
+import { formatNewsDate, getCategoryLabel, type NewsListItem } from "@/constants/news";
+import { RevealItem } from "@/lib/motion";
+import { isMediaUrl } from "@/lib/upload";
+
+export interface NewsCardProps {
+  post: NewsListItem;
+  headingLevel?: "h2" | "h3";
+  /** false면 Reveal group 밖에서 애니메이션 없이 씁니다. (기본 true) */
+  animated?: boolean;
+}
+
+export function NewsCard({ post, headingLevel: Heading = "h3", animated = true }: NewsCardProps) {
+  const content = (
+    <Link href={USER_ROUTES.newsDetail(post.id)} className="group flex flex-col gap-5 lg:gap-6">
+      <div className="relative aspect-[464/290] overflow-hidden rounded-2xl bg-muted">
+        {/* 썸네일이 없으면 회색 상자만 보입니다. */}
+        {post.image && (
+          <Image
+            src={post.image}
+            alt=""
+            fill
+            unoptimized={isMediaUrl(post.image)}
+            sizes="(min-width: 768px) 33vw, 100vw"
+            className="object-cover transition-transform duration-(--duration-motion) ease-motion group-hover:scale-105"
+          />
+        )}
+      </div>
+      <div className="flex flex-col gap-2">
+        <span className="text-label-m text-accent">{getCategoryLabel(post.category)}</span>
+        <Heading className="line-clamp-2 text-title-2 text-primary">{post.title}</Heading>
+        <time dateTime={post.date} className="text-caption text-tertiary">
+          {formatNewsDate(post.date)}
+        </time>
+      </div>
+    </Link>
+  );
+  return animated ? <RevealItem as="li">{content}</RevealItem> : <li>{content}</li>;
+}

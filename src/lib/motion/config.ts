@@ -24,6 +24,9 @@ export const MOTION_STAGGER = 0.1;
 /** order 숫자 1당 시작 간격(초). order 1 = 0s, order 2 = 0.3s … */
 export const MOTION_ORDER_GAP = 0.3;
 
+/** parallax 배경이 느려지는 정도(0~1). 0.3 = 앞의 내용보다 30% 느리게 움직입니다. */
+export const MOTION_PARALLAX_AMOUNT = 0.3;
+
 /** order(1부터 시작)를 시작 지연 시간(초)으로 바꿉니다. */
 export function getOrderDelay(order = 1): number {
   return Math.max(0, order - 1) * MOTION_ORDER_GAP;

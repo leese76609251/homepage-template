@@ -10,8 +10,6 @@
 
 - 이 프로젝트(`leese-homepage-template`)는 아래 Figma 파일의 **'홈페이지'** 페이지와 연결됩니다.
   - 파일: [템플릿](https://www.figma.com/design/j8c5LKhsQNc76rFnJifjBL/%ED%85%9C%ED%94%8C%EB%A6%BF)
-  - fileKey: `j8c5LKhsQNc76rFnJifjBL`
-  - 페이지: `홈페이지` (페이지 ID: `0:1`)
 - 디자인 조회·생성·수정 작업은 위 파일의 '홈페이지' 페이지를 대상으로 합니다. 다른 페이지는 사용자 요청이 있을 때만 다룹니다.
 
 ## 역할 정의 (Role)
@@ -83,10 +81,11 @@ src/
 
 ### 프리셋
 
-| 프리셋   | 효과      | 대상                                   |
-| -------- | --------- | -------------------------------------- |
-| `group`  | up + fade | 자식 요소들에 순차 적용 (stagger 0.1s) |
-| `single` | up + fade | 요소 자신                              |
+| 프리셋     | 효과                                                                             | 대상                                   |
+| ---------- | -------------------------------------------------------------------------------- | -------------------------------------- |
+| `group`    | up + fade                                                                        | 자식 요소들에 순차 적용 (stagger 0.1s) |
+| `single`   | up + fade                                                                        | 요소 자신                              |
+| `parallax` | 앞의 내용보다 30% 느리게 이동 (스크롤 위치 연동, order·trigger·duration 미적용) | 페이지 맨 위 영역의 배경 이미지        |
 
 ### 커스텀 규칙
 
@@ -118,3 +117,36 @@ src/
 ## 제약 조건 및 예외 처리 (Constraints)
 
 - 코드 전후에 불필요한 인사말이나 장황한 서론은 생략하고, 복사할 소스 코드 블록과 해당 컴포넌트를 사용할 때 알아야 할 핵심 팁만 간결하게 주석으로 안내하세요.
+
+<!-- BEGIN:nextjs-agent-rules -->
+
+## This is NOT the Next.js you know
+
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+
+<!-- END:nextjs-agent-rules -->
+
+<!-- BEGIN:nextjs-agent-upgrade -->
+
+## Next.js upgrade reminders
+
+Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
+
+<!-- END:nextjs-agent-upgrade -->
+
+## 추후 결정 및 진행 사항
+
+- 관리자
+  - [ ] 로그인 유지 시간 결정 (현재 8시간, `lib/admin/session.ts`)
+- 문의하기
+  - [ ] 접수 알림 메일, 반복 접수 제한 여부
+  - [ ] 첨부파일 올리기 (Figma 문의 상세에 첨부파일 영역 있음, R2 필요)
+  - [ ] 보관 기간 지난 문의 자동 파기 (Cloudflare Cron Trigger 필요). 기본 안내는 '문의 처리 완료 후 1년', 기간은 적용 프로젝트마다 정함
+- 디자인·Figma
+  - [ ] 플레이스홀더 라벨 "(660×560)" 정리
+  - [ ] 404 페이지 디자인, 정책 페이지(개인정보처리방침·이용약관)
+  - [ ] 모바일 세부 조정 (PC 수정 완료 후)
+  - [ ] 제목 폰트(NEXON) 분할 로딩 — 로딩 지연 확인 시에만
+

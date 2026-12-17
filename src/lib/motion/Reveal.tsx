@@ -6,6 +6,7 @@
  *   Figma 주석                      코드
  *   preset: single, order: 2   →  <Reveal preset="single" order={2}>
  *   preset: group, order: 3    →  <Reveal preset="group" order={3}><RevealItem/>…</Reveal>
+ *   preset: parallax           →  <Parallax>  (Parallax.tsx, 본문 중간 이미지는 placement="inline")
  *   effect: up-crop, order: 1  →  <Reveal effect="up-crop" order={1}>
  *   effect: up + fade-in       →  <Reveal effect="up+fade-in">
  *   trigger: self              →  <Reveal trigger="self">  (order 무시, 단독 재생)
@@ -123,6 +124,11 @@ export interface RevealItemProps extends MotionBaseProps {
   as?: MotionTagName;
   /** up-crop일 때 안쪽 요소의 className */
   innerClassName?: string;
+  /**
+   * 시작 지연(초)을 직접 지정합니다. 지정하면 부모의 order·stagger 계산 대신 이 값을 씁니다.
+   * 화면 밖 복제 요소가 섞인 슬라이더처럼 '보이는 순서'와 DOM 순서가 다를 때만 사용합니다.
+   */
+  delay?: number;
   children?: ReactNode;
 }
 
@@ -130,14 +136,14 @@ export interface RevealItemProps extends MotionBaseProps {
  * group 프리셋의 자식 요소. 부모 Reveal의 상태를 이어받아 0.1s 간격으로 순차 재생합니다.
  * <Reveal preset="group" as="ul"><RevealItem as="li">…</RevealItem></Reveal>
  */
-export function RevealItem({ as = "div", className, innerClassName, children, ...rest }: RevealItemProps) {
+export function RevealItem({ as = "div", className, innerClassName, delay, children, ...rest }: RevealItemProps) {
   const groupEffects = useContext(RevealGroupContext);
   if (groupEffects === null && process.env.NODE_ENV !== "production") {
     console.warn('[motion] RevealItem은 <Reveal preset="group"> 안에서 사용해야 합니다.');
   }
   const effects = groupEffects ?? PRESET_EFFECTS.group;
-  // stagger 지연은 부모가 계산하므로 여기서는 delay 0
-  const variants = buildVariants(effects, 0);
+  // 기본값(delay 생략): order 지연·stagger를 부모가 넘겨줍니다. delay를 넣으면 부모 값을 덮어쓰므로 주의합니다.
+  const variants = buildVariants(effects, delay);
   const Tag = MOTION_TAGS[as];
 
   if (needsCrop(effects)) {

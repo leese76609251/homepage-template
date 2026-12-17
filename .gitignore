@@ -24,3 +24,6 @@ next-env.d.ts
 *.pem
 *.tsbuildinfo
 npm-debug.log*
+
+# 예시 이미지 원본 (배포·커밋 제외, 사용본은 public/images의 webp)
+/.originals/
