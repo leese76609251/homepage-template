@@ -29,7 +29,7 @@ export function AboutSection() {
             />
           </RevealItem>
           <RevealItem>
-            <Button href={USER_ROUTES.about} variant="outline">
+            <Button href={USER_ROUTES.about} variant="outline" mobileSize="small">
               회사소개 바로가기
             </Button>
           </RevealItem>

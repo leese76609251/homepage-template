@@ -27,13 +27,13 @@ export async function NewsSection() {
           />
         </RevealItem>
         <RevealItem>
-          <Button href={USER_ROUTES.news} variant="outline" size="medium" icon="add">
+          <Button href={USER_ROUTES.news} variant="outline" size="medium" mobileSize="small" icon="add">
             더보기
           </Button>
         </RevealItem>
       </Reveal>
 
-      <Reveal as="ul" preset="group" order={2} className="grid gap-10 md:grid-cols-3 md:gap-4 lg:gap-6">
+      <Reveal as="ul" preset="group" order={2} className="grid md:grid-cols-3 md:gap-4 lg:gap-6">
         {posts.map((post) => (
           <NewsCard key={post.id} post={post} />
         ))}

@@ -6,7 +6,7 @@
  *
  * - 제목이 페이지의 h1입니다(상단 비주얼 없음). 본문 소제목은 h2입니다.
  * - 본문은 Tiptap JSON을 서버에서 그립니다(lib/rich-text). 본문이 없으면 안내 문구를 보여 줍니다.
- * - 대표 이미지(썸네일)가 없으면 이미지 영역을 그리지 않습니다.
+ * - 대표 이미지(썸네일)가 없거나 본문에 같은 이미지가 있으면(본문 이미지를 썸네일로 쓴 글) 이미지 영역을 그리지 않습니다.
  * - 애니메이션 없음(사용자 요청으로 Figma 주석의 Head group 효과를 제거했습니다).
  */
 import Image from "next/image";
@@ -15,7 +15,7 @@ import { Button } from "@/components/common/Button";
 import { FileRow } from "@/components/user/FileRow";
 import { formatNewsDate, getCategoryLabel, type NewsListItem, type NewsPost } from "@/constants/news";
 import { USER_ROUTES } from "@/constants/routes";
-import { RichText } from "@/lib/rich-text";
+import { RichText, richTextImages } from "@/lib/rich-text";
 import { isMediaUrl } from "@/lib/upload";
 
 export interface ArticleSectionProps {
@@ -30,6 +30,7 @@ const TITLE_ID = "news-article-title";
 
 export function ArticleSection({ post, prev, next }: ArticleSectionProps) {
   const categoryLabel = getCategoryLabel(post.category);
+  const cover = post.image && !richTextImages(post.body).includes(post.image) ? post.image : null;
 
   return (
     <article aria-labelledby={TITLE_ID} className="px-gutter pt-12 pb-section md:pt-20 lg:pt-30">
@@ -73,13 +74,13 @@ export function ArticleSection({ post, prev, next }: ArticleSectionProps) {
 
         {/* Body */}
         <div className="flex flex-col gap-6 md:gap-8">
-          {post.image && (
+          {cover && (
             <div className="relative aspect-video overflow-hidden rounded-2xl bg-muted">
               <Image
-                src={post.image}
+                src={cover}
                 alt=""
                 fill
-                unoptimized={isMediaUrl(post.image)}
+                unoptimized={isMediaUrl(cover)}
                 sizes="(min-width: 1024px) 960px, 100vw"
                 className="object-cover"
               />
@@ -88,7 +89,7 @@ export function ArticleSection({ post, prev, next }: ArticleSectionProps) {
           {post.body ? (
             <RichText doc={post.body} />
           ) : (
-            <p className="rounded-2xl bg-subtle px-6 py-10 text-center text-body-s text-tertiary md:py-12 md:text-body-m">
+            <p className="rounded-2xl bg-subtle px-6 py-10 text-center text-body-m text-tertiary md:py-12">
               이 게시물은 화면 구성을 확인하기 위한 예시 데이터입니다.
               <br />
               관리자 페이지에서 본문을 작성하면 이 자리에 표시됩니다.
@@ -128,7 +129,7 @@ export function ArticleSection({ post, prev, next }: ArticleSectionProps) {
 
         {/* Actions */}
         <div className="flex justify-center">
-          <Button href={USER_ROUTES.news} icon={null}>
+          <Button href={USER_ROUTES.news} mobileSize="small" icon={null}>
             목록으로
           </Button>
         </div>
@@ -139,7 +140,7 @@ export function ArticleSection({ post, prev, next }: ArticleSectionProps) {
 
 /** Figma 'Post Nav Item' — 이전글/다음글 한 줄. 글이 없으면 안내 문구만 보여 줍니다. */
 function PostNavItem({ label, post }: { label: string; post?: NewsListItem }) {
-  const rowClass = "flex items-center gap-4 py-4 md:gap-8 md:py-5";
+  const rowClass = "flex items-center gap-4 py-3 md:gap-8 md:py-5";
   const labelClass = "w-12 shrink-0 text-label-s text-primary md:w-20 md:text-label-m";
 
   return (
@@ -147,7 +148,7 @@ function PostNavItem({ label, post }: { label: string; post?: NewsListItem }) {
       {post ? (
         <Link href={USER_ROUTES.newsDetail(post.id)} className={`group ${rowClass}`}>
           <span className={labelClass}>{label}</span>
-          <span className="min-w-0 flex-1 truncate text-body-s text-secondary transition-colors duration-300 group-hover:text-primary md:text-body-m">
+          <span className="min-w-0 flex-1 truncate text-body-m text-secondary transition-colors duration-300 group-hover:text-primary">
             {post.title}
           </span>
           <time dateTime={post.date} className="hidden shrink-0 text-caption text-tertiary sm:block">
@@ -157,7 +158,7 @@ function PostNavItem({ label, post }: { label: string; post?: NewsListItem }) {
       ) : (
         <div className={rowClass}>
           <span className={labelClass}>{label}</span>
-          <span className="text-body-s text-tertiary md:text-body-m">{label}이 없습니다.</span>
+          <span className="text-body-m text-tertiary">{label}이 없습니다.</span>
         </div>
       )}
     </li>

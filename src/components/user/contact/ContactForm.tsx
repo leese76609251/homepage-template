@@ -55,11 +55,11 @@ function InquiryForm({ onReset }: { onReset: () => void }) {
           <h3 ref={doneRef} tabIndex={-1} className="text-title-2 text-primary outline-none md:text-title-1">
             문의가 접수되었습니다.
           </h3>
-          <p className="text-body-s text-secondary md:text-body-m">
+          <p className="text-body-m text-secondary">
             영업일 기준 2일 이내에 담당자가 입력하신 연락처로 답변드리겠습니다.
           </p>
         </div>
-        <Button type="button" variant="outline" size="medium" icon="add" onClick={onReset}>
+        <Button type="button" variant="outline" size="medium" mobileSize="small" icon="add" onClick={onReset}>
           새 문의 작성
         </Button>
       </div>
@@ -201,7 +201,13 @@ function InquiryForm({ onReset }: { onReset: () => void }) {
             {state.message}
           </p>
         )}
-        <Button type="submit" disabled={pending} icon={pending ? null : "arrow_forward"} className="disabled:opacity-60">
+        <Button
+          type="submit"
+          mobileSize="small"
+          disabled={pending}
+          icon={pending ? null : "arrow_forward"}
+          className="disabled:opacity-60"
+        >
           {pending ? "접수 중입니다…" : "문의 접수하기"}
         </Button>
       </div>

@@ -34,7 +34,7 @@ export function FileRow({ title, format, size, href, downloadName, animated = tr
           {format} · {size}
         </p>
       </div>
-      <Button href={href} download={downloadName ?? true} variant="outline" size="medium" icon="file_download">
+      <Button href={href} download={downloadName ?? true} variant="outline" size="medium" mobileSize="small" icon="file_download">
         다운로드
         <span className="sr-only">
           {" "}

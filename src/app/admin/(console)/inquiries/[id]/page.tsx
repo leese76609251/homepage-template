@@ -95,7 +95,7 @@ export default async function AdminInquiryDetailPage({ params }: PageProps<"/adm
                   className="flex flex-col gap-1 border-b border-default py-4 md:flex-row md:gap-8 md:py-6"
                 >
                   <dt className="shrink-0 text-label-m text-primary md:w-50 md:text-label-l">{row.label}</dt>
-                  <dd className="min-w-0 flex-1 text-body-s wrap-anywhere text-secondary md:text-body-m">{row.value}</dd>
+                  <dd className="min-w-0 flex-1 text-body-m wrap-anywhere text-secondary">{row.value}</dd>
                 </div>
               ))}
             </dl>
@@ -105,7 +105,7 @@ export default async function AdminInquiryDetailPage({ params }: PageProps<"/adm
             <h2 id="inquiry-message-title" className="text-title-2 text-primary">
               문의 내용
             </h2>
-            <p className="rounded-lg bg-subtle p-5 text-body-s whitespace-pre-wrap wrap-anywhere text-primary md:p-6 md:text-body-m">
+            <p className="rounded-lg bg-subtle p-5 text-body-m whitespace-pre-wrap wrap-anywhere text-primary md:p-6">
               {inquiry.message}
             </p>
           </section>

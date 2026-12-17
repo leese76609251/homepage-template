@@ -18,7 +18,7 @@ export function RelatedSection({ posts }: { posts: NewsListItem[] }) {
       className="flex flex-col gap-8 bg-subtle px-gutter py-20 md:gap-10 md:py-24 lg:gap-12 lg:py-30"
     >
       <SectionTitle id="news-related-title" eyebrow="MORE NEWS" title="다른 소식" />
-      <ul className="grid gap-10 md:grid-cols-3 md:gap-4 lg:gap-6">
+      <ul className="grid md:grid-cols-3 md:gap-4 lg:gap-6">
         {posts.map((post) => (
           <NewsCard key={post.id} post={post} animated={false} />
         ))}

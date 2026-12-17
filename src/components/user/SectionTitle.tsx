@@ -39,7 +39,7 @@ export function SectionTitle({
   const dark = theme === "dark";
   const Part = staggered ? RevealItem : "div";
   const descriptionClass = cn(
-    "max-w-[560px] text-body-s md:text-body-m",
+    "max-w-[560px] text-body-m",
     dark ? "text-inverse-secondary" : "text-secondary",
   );
   return (

@@ -6,12 +6,13 @@
  *
  * - 제목·분류·게시일은 항상 필요합니다. 본문은 '게시'할 때만 필요합니다(임시저장은 비어 있어도 됨).
  * - 썸네일·첨부파일은 먼저 R2에 올린 뒤 주소만 받습니다. 실제로 있는 파일인지는 저장할 때 확인합니다(lib/admin/posts).
+ * - 썸네일이 비어 있으면 본문의 첫 번째 이미지를 씁니다(thumbnailCandidates, resolveThumbnail — 작성 화면과 같은 규칙).
  * - 본문은 Tiptap 문서 JSON 문자열입니다. 형식이 맞는지와 크기만 확인합니다.
  *   화면에 그릴 때 허용한 노드·링크만 그리므로(lib/rich-text) 여기서 내용을 고치지 않습니다.
  */
 import { isNewsCategory, isNewsStatus, type NewsCategoryId, type NewsStatusId } from "@/constants/news";
-import { parseRichText, richTextToPlain } from "@/lib/rich-text";
-import { MAX_ATTACHMENTS } from "@/lib/upload";
+import { parseRichText, richTextImages, richTextToPlain } from "@/lib/rich-text";
+import { isMediaUrl, MAX_ATTACHMENTS } from "@/lib/upload";
 
 export const POST_LIMITS = {
   title: 200,
@@ -30,10 +31,33 @@ export interface PostInput {
   pinned: boolean;
   /** YYYY-MM-DD */
   publishedAt: string;
-  /** 썸네일 주소. 없으면 null */
+  /** 썸네일 주소. 정하지 않으면 본문의 첫 번째 이미지, 본문에도 없으면 null */
   thumbnail: string | null;
   /** 첨부파일 주소 (화면 순서대로) */
   attachments: string[];
+}
+
+/** 직접 정한 썸네일. 정하지 않았으면 null(본문의 첫 번째 이미지를 자동으로 사용) */
+export interface ThumbnailChoice {
+  url: string;
+  /** true: 본문 이미지 중에서 고름 · false: 따로 올림 */
+  fromBody: boolean;
+}
+
+/** 본문 JSON에서 썸네일로 쓸 수 있는 이미지. 다른 사이트에서 붙여넣은 이미지 주소는 뺍니다. */
+export const thumbnailCandidates = (body: string | null | undefined) =>
+  richTextImages(parseRichText(body)).filter(isMediaUrl);
+
+/** 실제로 쓸 썸네일. 본문에서 고른 이미지를 본문에서 지우면 다시 첫 번째 이미지를 씁니다. */
+export function resolveThumbnail(choice: ThumbnailChoice | null, candidates: string[]): string | null {
+  if (choice && (!choice.fromBody || candidates.includes(choice.url))) return choice.url;
+  return candidates[0] ?? null;
+}
+
+/** 저장된 썸네일 → 고른 상태. 본문의 첫 번째 이미지와 같으면 자동으로 봅니다. */
+export function toThumbnailChoice(thumbnail: string | null, candidates: string[]): ThumbnailChoice | null {
+  if (!thumbnail || thumbnail === candidates[0]) return null;
+  return { url: thumbnail, fromBody: candidates.includes(thumbnail) };
 }
 
 /** 사이트 안 주소(/…)만 허용 */
@@ -97,7 +121,7 @@ export function validatePost(formData: FormData): {
       status,
       pinned: formData.get("pinned") === "1",
       publishedAt,
-      thumbnail: thumbnail || null,
+      thumbnail: thumbnail || resolveThumbnail(null, thumbnailCandidates(rawBody)),
       attachments: attachments ?? [],
     },
   };
