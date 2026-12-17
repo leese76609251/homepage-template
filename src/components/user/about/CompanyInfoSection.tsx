@@ -28,9 +28,9 @@ export function CompanyInfoSection() {
 
       <Reveal as="dl" preset="group" order={2} className="col-span-full grid grid-cols-subgrid border-t border-strong lg:col-span-7 lg:col-start-6">
         {INFO_ROWS.map((row) => (
-          <RevealItem key={row.label} className="col-span-full grid grid-cols-subgrid border-b border-default py-5 md:py-6">
+          <RevealItem key={row.label} className="col-span-full grid grid-cols-subgrid border-b border-default py-3 md:py-6">
             <dt className="col-span-1 text-label-m text-primary md:col-span-2 md:text-label-l">{row.label}</dt>
-            <dd className="col-span-3 text-body-s text-secondary md:col-span-6 md:text-body-m lg:col-span-5">{row.value}</dd>
+            <dd className="col-span-3 text-body-m text-secondary md:col-span-6 lg:col-span-5">{row.value}</dd>
           </RevealItem>
         ))}
       </Reveal>

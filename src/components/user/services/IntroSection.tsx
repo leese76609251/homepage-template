@@ -14,7 +14,7 @@ export function IntroSection() {
       <Reveal order={1} className="col-span-full lg:col-span-5">
         <SectionTitle id="service-intro-title" eyebrow="SERVICE" title={"고객의 문제에서 출발하는\n통합 산업 솔루션"} />
       </Reveal>
-      <Reveal as="p" order={2} className="col-span-full text-body-m text-secondary lg:col-span-6 lg:col-start-7 lg:text-body-l">
+      <Reveal as="p" order={2} className="col-span-full text-body-l text-secondary lg:col-span-6 lg:col-start-7">
         LEESE는 소재, 에너지, 물류, 엔지니어링 네 가지 사업 분야의 전문성을 연결해 기획부터 운영까지 하나의 파트너로 고객의
         프로젝트를 완성합니다.
       </Reveal>

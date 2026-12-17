@@ -37,7 +37,7 @@ export function OverviewSection() {
           className="col-span-full flex flex-col gap-6 md:gap-8 lg:col-span-6 lg:col-start-7 lg:pt-40"
         >
           {MESSAGE.map((paragraph) => (
-            <RevealItem as="p" key={paragraph} className="text-body-m text-secondary lg:text-body-l">
+            <RevealItem as="p" key={paragraph} className="text-body-l text-secondary">
               {paragraph}
             </RevealItem>
           ))}
@@ -48,15 +48,15 @@ export function OverviewSection() {
         </Reveal>
       </MotionScope>
 
-      {/* 전체 폭 이미지 (PC 1920×860) */}
-      <div className="relative aspect-4/3 overflow-hidden md:aspect-1920/860">
+      {/* 전체 폭 이미지 (모바일 3:4, PC 1920×860) */}
+      <div className="relative aspect-3/4 overflow-hidden md:aspect-1920/860">
         <Parallax placement="inline">
           {/* 세로로 길게 깔리므로 좁은 화면에서는 화면 폭보다 큰 이미지가 필요합니다. */}
           <Image
             src="/images/about/overview.webp"
             alt=""
             fill
-            sizes="(min-width: 1024px) 125vw, (min-width: 768px) 150vw, 260vw"
+            sizes="(min-width: 1024px) 125vw, (min-width: 768px) 150vw, 360vw"
             className="object-cover"
           />
         </Parallax>

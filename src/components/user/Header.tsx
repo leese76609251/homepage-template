@@ -6,7 +6,7 @@
  * - Dark: 투명 배경. 어두운 히어로·Sub Visual 위의 최초 상태입니다.
  * - Light: 흰 배경 + 하단 라인. 스크롤 후, 모바일 메뉴가 열렸을 때, SOLID_ROUTES 페이지에서 사용합니다.
  * - 헤더는 fixed로 콘텐츠 위에 겹칩니다. 상단 비주얼이 없는 페이지는 본문에 pt-header를 줍니다.
- * - lg 미만에서는 GNB 대신 메뉴 버튼과 전체 화면 메뉴를 표시합니다. (모바일 디자인 확정 전 임시)
+ * - lg 미만에서는 GNB 대신 메뉴 버튼과 전체 화면 메뉴를 표시합니다. (Figma '메뉴 열림 - 모바일')
  */
 import { useEffect, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
@@ -125,10 +125,11 @@ export function Header() {
             <Link
               href={USER_ROUTES.contact}
               onClick={closeMenu}
-              className="inline-flex h-12 items-center gap-2 rounded-full bg-inverse px-6 text-label-m text-inverse"
+              // Button(medium · 모바일 small)과 같은 모양. 누르면 메뉴를 닫아야 해서 Link로 직접 그립니다.
+              className="inline-flex items-center gap-2 rounded-full bg-inverse px-4 py-2 text-label-s text-inverse md:h-12 md:px-6 md:text-label-m"
             >
               문의하기
-              <Icon name="arrow_forward" className="size-5" />
+              <Icon name="arrow_forward" className="size-4.5 md:size-5" />
             </Link>
           </div>
         </div>

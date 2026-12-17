@@ -33,7 +33,7 @@ export function StatItem({ value, unit, label, slotOrder }: StatItemProps) {
         )}
         {unit && <span className="text-title-1 text-accent md:text-heading-3 lg:text-heading-2">{unit}</span>}
       </p>
-      <p className="text-body-s text-secondary md:text-body-m">{label}</p>
+      <p className="text-body-m text-secondary">{label}</p>
     </RevealItem>
   );
 }

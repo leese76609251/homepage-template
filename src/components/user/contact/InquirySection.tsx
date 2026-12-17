@@ -34,11 +34,11 @@ export function InquirySection() {
         </RevealItem>
         <RevealItem as="dl" className="border-t border-strong">
           {CONTACT_ROWS.map((row) => (
-            <div key={row.label} className="flex gap-8 border-b border-default py-5 md:py-6">
+            <div key={row.label} className="flex gap-8 border-b border-default py-3 md:py-6">
               <dt className="w-24 shrink-0 text-label-m text-primary md:w-50 md:text-label-l lg:w-[45%]">
                 {row.label}
               </dt>
-              <dd className="min-w-0 text-body-s break-all text-secondary md:text-body-m">
+              <dd className="min-w-0 text-body-m break-all text-secondary">
                 {"href" in row ? (
                   <a href={row.href} className="transition-colors duration-300 hover:text-primary">
                     {row.value}

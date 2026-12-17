@@ -127,12 +127,12 @@
   --text-title-2--letter-spacing: -0.005em;
   --text-title-2--font-weight: 500;
 
-  --text-body-l: 1.25rem; /* 20px */
+  --text-body-l: 1.25rem; /* 20px (모바일 18px: base.css) */
   --text-body-l--line-height: 1.7;
   --text-body-l--letter-spacing: -0.005em;
   --text-body-l--font-weight: 400;
 
-  --text-body-m: 1.125rem; /* 18px */
+  --text-body-m: 1.125rem; /* 18px (모바일 16px: base.css) */
   --text-body-m--line-height: 1.7;
   --text-body-m--letter-spacing: -0.005em;
   --text-body-m--font-weight: 400;

@@ -1,5 +1,6 @@
 /**
  * 뉴스 카드 — Figma 'News Card' (썸네일 16:10 + 카테고리 + 제목 + 날짜)
+ * 모바일(md 미만)은 Figma 'Mobile/News Card'처럼 썸네일 없이 아래 선으로 구분되는 목록입니다. 부모 grid는 모바일 간격 없이(md:gap-*) 씁니다.
  * 메인 News · 뉴스 목록 · 뉴스 상세 '다른 소식'에서 씁니다.
  * Reveal preset="group" as="ul" 안에서 <li>로 렌더링됩니다.
  *
@@ -26,16 +27,16 @@ export interface NewsCardProps {
 
 export function NewsCard({ post, headingLevel: Heading = "h3", animated = true }: NewsCardProps) {
   const content = (
-    <Link href={USER_ROUTES.newsDetail(post.id)} className="group flex flex-col gap-5 lg:gap-6">
-      <div className="relative aspect-[464/290] overflow-hidden rounded-2xl bg-muted">
-        {/* 썸네일이 없으면 회색 상자만 보입니다. */}
+    <Link href={USER_ROUTES.newsDetail(post.id)} className="group flex flex-col py-5 md:gap-5 md:py-0 lg:gap-6">
+      <div className="relative hidden aspect-[464/290] overflow-hidden md:block rounded-2xl bg-muted">
+        {/* 썸네일이 없으면 회색 상자만 보입니다. 모바일에서는 숨겨져 이미지를 내려받지 않습니다(lazy). */}
         {post.image && (
           <Image
             src={post.image}
             alt=""
             fill
             unoptimized={isMediaUrl(post.image)}
-            sizes="(min-width: 768px) 33vw, 100vw"
+            sizes="33vw"
             className="object-cover transition-transform duration-(--duration-motion) ease-motion group-hover:scale-105"
           />
         )}
@@ -49,5 +50,12 @@ export function NewsCard({ post, headingLevel: Heading = "h3", animated = true }
       </div>
     </Link>
   );
-  return animated ? <RevealItem as="li">{content}</RevealItem> : <li>{content}</li>;
+  const itemClass = "border-b border-default md:border-b-0";
+  return animated ? (
+    <RevealItem as="li" className={itemClass}>
+      {content}
+    </RevealItem>
+  ) : (
+    <li className={itemClass}>{content}</li>
+  );
 }

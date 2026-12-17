@@ -32,7 +32,7 @@ export function ServiceContent({ field }: { field: ServiceField }) {
               {overview.title}
             </h2>
           </RevealItem>
-          <RevealItem as="p" className="text-body-s text-secondary md:text-body-m">
+          <RevealItem as="p" className="text-body-m text-secondary">
             {overview.description}
           </RevealItem>
         </Reveal>

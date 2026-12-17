@@ -96,7 +96,7 @@ export async function NewsBoard({ category, query, page: requestedPage }: NewsBo
             order={1}
             className="flex flex-col-reverse gap-6 md:flex-row md:items-center md:justify-between md:gap-8"
           >
-            <p role="status" className="text-body-s text-secondary md:text-body-m">
+            <p role="status" className="text-body-m text-secondary">
               {query ? "검색 결과 " : "전체 "}
               <strong className="font-bold text-primary">{total}</strong>건
             </p>
@@ -136,14 +136,14 @@ export async function NewsBoard({ category, query, page: requestedPage }: NewsBo
               as="ul"
               preset="group"
               order={2}
-              className="grid gap-y-12 md:grid-cols-3 md:gap-x-4 md:gap-y-14 lg:gap-x-6 lg:gap-y-16"
+              className="grid md:grid-cols-3 md:gap-x-4 md:gap-y-14 lg:gap-x-6 lg:gap-y-16"
             >
               {pagePosts.map((post) => (
                 <NewsCard key={post.id} post={post} />
               ))}
             </Reveal>
           ) : (
-            <p className="border-y border-default py-20 text-center text-body-s text-tertiary md:py-24 md:text-body-m">
+            <p className="border-y border-default py-20 text-center text-body-m text-tertiary md:py-24">
               {query ? `‘${query}’에 대한 검색 결과가 없습니다.` : "등록된 게시물이 없습니다."}
             </p>
           )}

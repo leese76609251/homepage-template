@@ -91,14 +91,14 @@ export function StrategySection() {
                   {item.title}
                 </h3>
               </RevealItem>
-              <RevealItem as="p" className="text-body-m text-secondary lg:text-body-l">
+              <RevealItem as="p" className="text-body-l text-secondary">
                 {item.description}
               </RevealItem>
               <RevealItem as="ul">
                 {item.features.map((feature) => (
                   <li key={feature} className="flex items-center gap-2 border-b border-default py-3 md:py-4">
                     <Icon name="check" className="size-5 shrink-0 text-accent" />
-                    <span className="text-body-s text-primary md:text-body-m">{feature}</span>
+                    <span className="text-body-m text-primary">{feature}</span>
                   </li>
                 ))}
               </RevealItem>

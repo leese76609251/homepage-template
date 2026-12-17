@@ -36,7 +36,7 @@ export function ProcessSection() {
           <RevealItem
             as="li"
             key={step.title}
-            className="flex flex-col items-start gap-3 border-t-2 border-strong pt-6 lg:gap-4 lg:pt-8"
+            className="flex flex-col items-start gap-3 border-t border-inverse pt-6 md:border-t-2 md:border-strong lg:gap-4 lg:pt-8"
           >
             <span className="text-eyebrow text-accent">STEP {String(index + 1).padStart(2, "0")}</span>
             <h3 className="text-title-2 text-primary md:text-title-1">{step.title}</h3>

@@ -55,7 +55,7 @@ export function BusinessSection() {
           />
         </RevealItem>
         <RevealItem>
-          <Button href={USER_ROUTES.services} variant="outline" size="medium">
+          <Button href={USER_ROUTES.services} variant="outline" size="medium" mobileSize="small">
             전체 사업 보기
           </Button>
         </RevealItem>

@@ -1,6 +1,6 @@
 /*
  * 전역 기본 스타일과 반응형 토큰
- * 모바일 디자인이 확정되기 전이라 sm·md·lg 값은 임시값입니다. 확정되면 아래 값만 수정합니다.
+ * 기본값은 Figma 모바일(375px), lg 값은 Figma PC(1920px) 기준입니다. md·xl은 그 사이를 잇는 값입니다.
  */
 
 @layer base {
@@ -11,16 +11,21 @@
     --spacing-section: 80px;
     /* 사용자 헤더 높이 (PC 96px = Figma Header) */
     --spacing-header: 64px;
+    /* 본문 글자 크기 (Figma Typography 변수 text/body-l · body-m의 Mobile 값). PC 값은 theme.css에 있습니다. */
+    --text-body-l: 1.125rem; /* 18px → lg부터 20px */
+    --text-body-m: 1rem; /* 16px → md부터 18px */
 
     @variant md {
       --gutter-min: 40px;
       --spacing-section: 120px;
+      --text-body-m: 1.125rem;
     }
 
     @variant lg {
       --gutter-min: 64px;
       --spacing-section: 160px;
       --spacing-header: 96px;
+      --text-body-l: 1.25rem;
     }
 
     @variant xl {

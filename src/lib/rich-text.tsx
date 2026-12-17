@@ -95,7 +95,7 @@ function renderNode(node: RichTextNode, key: number): ReactNode {
       return <br key={key} />;
     case "paragraph":
       return (
-        <p key={key} className="min-h-[1lh] text-body-m text-secondary lg:text-body-l">
+        <p key={key} className="min-h-[1lh] text-body-l text-secondary">
           {renderChildren(node)}
         </p>
       );
@@ -111,13 +111,13 @@ function renderNode(node: RichTextNode, key: number): ReactNode {
       );
     case "bulletList":
       return (
-        <ul key={key} className="flex list-disc flex-col gap-2 pl-6 text-body-m text-secondary marker:text-tertiary lg:text-body-l">
+        <ul key={key} className="flex list-disc flex-col gap-2 pl-6 text-body-l text-secondary marker:text-tertiary">
           {renderChildren(node)}
         </ul>
       );
     case "orderedList":
       return (
-        <ol key={key} className="flex list-decimal flex-col gap-2 pl-6 text-body-m text-secondary marker:text-tertiary lg:text-body-l">
+        <ol key={key} className="flex list-decimal flex-col gap-2 pl-6 text-body-l text-secondary marker:text-tertiary">
           {renderChildren(node)}
         </ol>
       );

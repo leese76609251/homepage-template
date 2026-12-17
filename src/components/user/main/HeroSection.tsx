@@ -1,23 +1,21 @@
 /**
  * 메인 히어로 — Figma 메인 > Hero
- * Header(투명, 96px)가 위에 겹치므로 상단 여백을 확보합니다. 화면 높이를 채우고 콘텐츠는 하단 정렬입니다.
+ * Header(투명)가 위에 겹치므로 상단 여백을 확보합니다.
+ * - 모바일: 화면 높이의 80%, 콘텐츠는 세로 가운데 정렬 (Figma 주석 'height: 80vh')
+ * - 태블릿·PC: 화면 높이를 채우고 콘텐츠는 하단 정렬
+ * - 배경 이미지는 스크롤할 때 글자보다 느리게 움직입니다(Figma 주석 'preset: parallax').
  */
 import Image from "next/image";
 import { Button } from "@/components/common/Button";
 import { USER_ROUTES } from "@/constants/routes";
-import { MotionScope, Reveal, RevealItem } from "@/lib/motion";
+import { MotionScope, Parallax, Reveal, RevealItem } from "@/lib/motion";
 
 export function HeroSection() {
   return (
-    <MotionScope className="relative isolate flex min-h-svh flex-col justify-end overflow-hidden bg-inverse px-gutter pt-36 pb-section">
-      <Image
-        src="/images/main/hero-bg.webp"
-        alt=""
-        fill
-        preload
-        sizes="100vw"
-        className="-z-20 object-cover"
-      />
+    <MotionScope className="relative isolate flex min-h-[80svh] flex-col justify-center overflow-hidden bg-inverse px-gutter pt-36 pb-section md:min-h-svh md:justify-end">
+      <Parallax className="-z-20">
+        <Image src="/images/main/hero-bg.webp" alt="" fill preload sizes="100vw" className="object-cover" />
+      </Parallax>
       {/* Dim: 상단 어둡게 + 전체 45% 블랙 */}
       <div aria-hidden className="absolute inset-0 -z-10 bg-black/45 bg-linear-to-b from-gray-950 to-transparent" />
 
@@ -28,23 +26,23 @@ export function HeroSection() {
             order={1}
             className="text-heading-3 text-inverse sm:text-heading-2 md:text-heading-1 lg:text-display-1"
           >
-            신뢰로 연결하고,
+            신뢰로 연결하고
             <br />
             기술로 앞서갑니다
           </Reveal>
-          <Reveal as="p" order={2} className="text-body-m text-inverse-secondary lg:text-body-l">
+          <Reveal as="p" order={2} className="text-body-l text-inverse-secondary">
             LEESE는 소재·에너지·물류 분야의 통합 솔루션으로{" "}
             <br className="hidden sm:block" />
             고객의 지속 가능한 성장을 함께 만들어 갑니다.
           </Reveal>
-          <Reveal preset="group" order={3} className="flex flex-wrap gap-3 md:gap-4">
+          <Reveal preset="group" order={3} className="flex flex-wrap gap-x-5 gap-y-3 md:gap-4">
             <RevealItem>
-              <Button href={USER_ROUTES.about} variant="accent">
+              <Button href={USER_ROUTES.about} variant="accent" mobileSize="small">
                 회사 소개
               </Button>
             </RevealItem>
             <RevealItem>
-              <Button href={USER_ROUTES.contact} variant="outline-inverse">
+              <Button href={USER_ROUTES.contact} variant="outline-inverse" mobileSize="small">
                 문의하기
               </Button>
             </RevealItem>

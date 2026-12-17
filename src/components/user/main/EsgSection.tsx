@@ -46,7 +46,7 @@ export function EsgSection() {
             />
           </RevealItem>
           <RevealItem>
-            <Button href={USER_ROUTES.esg} variant="outline-inverse" size="medium">
+            <Button href={USER_ROUTES.esg} variant="outline-inverse" size="medium" mobileSize="small">
               ESG 경영 보기
             </Button>
           </RevealItem>
@@ -59,7 +59,6 @@ export function EsgSection() {
               mark={pillar.letter}
               title={pillar.title}
               description={pillar.description}
-              href={USER_ROUTES.esg}
             />
           ))}
         </Reveal>
