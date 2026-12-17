@@ -10,10 +10,15 @@
     "typecheck": "tsc --noEmit",
     "preview": "opennextjs-cloudflare build && opennextjs-cloudflare preview",
     "deploy": "opennextjs-cloudflare build && opennextjs-cloudflare deploy",
-    "cf-typegen": "wrangler types --env-interface CloudflareEnv cloudflare-env.d.ts"
+    "cf-typegen": "wrangler types --env-interface CloudflareEnv cloudflare-env.d.ts",
+    "db:migrate:local": "wrangler d1 migrations apply leese-homepage --local",
+    "db:migrate:remote": "wrangler d1 migrations apply leese-homepage --remote",
+    "db:seed:local": "wrangler d1 execute leese-homepage --local --file seeds/posts.sql && wrangler d1 execute leese-homepage --local --file seeds/inquiries.sample.sql",
+    "db:seed:posts:remote": "wrangler d1 execute leese-homepage --remote --file seeds/posts.sql"
   },
   "dependencies": {
     "@material-design-icons/svg": "^0.14.15",
+    "@tiptap/extension-image": "^3.35.2",
     "@tiptap/pm": "^3.35.2",
     "@tiptap/react": "^3.35.2",
     "@tiptap/starter-kit": "^3.35.2",

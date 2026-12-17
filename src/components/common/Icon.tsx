@@ -38,6 +38,7 @@ import Link from "@material-design-icons/svg/filled/link.svg";
 import Lock from "@material-design-icons/svg/filled/lock.svg";
 import Logout from "@material-design-icons/svg/filled/logout.svg";
 import Mail from "@material-design-icons/svg/filled/mail.svg";
+import Menu from "@material-design-icons/svg/filled/menu.svg";
 import NorthEast from "@material-design-icons/svg/filled/north_east.svg";
 import OpenInNew from "@material-design-icons/svg/filled/open_in_new.svg";
 import People from "@material-design-icons/svg/filled/people.svg";
@@ -77,6 +78,7 @@ const ICONS = {
   lock: Lock,
   logout: Logout,
   mail: Mail,
+  menu: Menu,
   north_east: NorthEast,
   open_in_new: OpenInNew,
   people: People,

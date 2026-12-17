@@ -62,15 +62,22 @@ export function needsCrop(effects: readonly MotionEffect[]): boolean {
   return effects.includes("up-crop");
 }
 
-export function baseTransition(delay = 0): Transition {
-  return { duration: MOTION_DURATION, ease: MOTION_EASE, delay };
+/**
+ * delay를 생략하면 transition에 delay 키를 넣지 않습니다.
+ * group의 자식(RevealItem)은 부모가 넘겨주는 order 지연·stagger를 받아야 하는데,
+ * variant transition에 delay: 0이 명시되어 있으면 Motion이 그 값으로 덮어써 순차 재생이 사라집니다.
+ */
+export function baseTransition(delay?: number): Transition {
+  return delay === undefined
+    ? { duration: MOTION_DURATION, ease: MOTION_EASE }
+    : { duration: MOTION_DURATION, ease: MOTION_EASE, delay };
 }
 
 /**
  * 효과 배열을 Motion variants(hidden / visible)로 합칩니다.
- * visible은 delay를 적용하고, hidden(트리거 이탈 시 복귀)은 지연 없이 돌아갑니다.
+ * visible은 delay를 적용하고(생략 시 부모 group의 지연을 따름), hidden(트리거 이탈 시 복귀)은 지연 없이 돌아갑니다.
  */
-export function buildVariants(effects: readonly MotionEffect[], delay = 0) {
+export function buildVariants(effects: readonly MotionEffect[], delay?: number) {
   const hidden: Record<string, unknown> = {};
   const visible: Record<string, unknown> = {};
   for (const effect of effects) {

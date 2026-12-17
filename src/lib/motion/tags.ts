@@ -15,6 +15,7 @@ export const MOTION_TAGS = {
   figure: motion.figure,
   ul: motion.ul,
   ol: motion.ol,
+  dl: motion.dl,
   li: motion.li,
   p: motion.p,
   span: motion.span,
@@ -29,5 +30,5 @@ export const MOTION_TAGS = {
 
 export type MotionTagName =
   | "div" | "section" | "article" | "header" | "footer" | "aside" | "main" | "figure"
-  | "ul" | "ol" | "li" | "p" | "span" | "a"
+  | "ul" | "ol" | "dl" | "li" | "p" | "span" | "a"
   | "h1" | "h2" | "h3" | "h4" | "h5" | "h6";

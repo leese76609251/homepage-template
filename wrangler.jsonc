@@ -15,9 +15,29 @@
 			"binding": "WORKER_SELF_REFERENCE",
 			"service": "leese-homepage-template"
 		}
+	],
+	// D1: 문의(inquiries) 저장. 코드에서는 getCloudflareContext().env.DB 로 사용합니다.
+	// - 개발: npm run db:migrate:local 로 내 컴퓨터(.wrangler/state)에 테이블을 만듭니다. database_id는 아무 값이어도 됩니다.
+	// - 배포: npx wrangler d1 create leese-homepage 로 실제 DB를 만들고, 출력된 database_id로 아래 값을 바꾼 뒤
+	//         npm run db:migrate:remote 를 실행합니다.
+	"d1_databases": [
+		{
+			"binding": "DB",
+			"database_name": "leese-homepage",
+			"database_id": "9a27a490-6ad9-436b-ac39-633e94676195",
+			"migrations_dir": "migrations"
+		}
+	],
+	// R2: 관리자에서 올린 이미지·첨부파일. 코드에서는 getCloudflareContext().env.MEDIA 로 사용하고 /media/… 로 내보냅니다.
+	// - 개발: 준비할 것이 없습니다(.wrangler/state에 자동 저장).
+	// - 배포: 대시보드에서 R2를 켠 뒤 npx wrangler r2 bucket create leese-homepage-media 로 버킷을 먼저 만듭니다.
+	"r2_buckets": [
+		{
+			"binding": "MEDIA",
+			"bucket_name": "leese-homepage-media"
+		}
 	]
 	// 운영 단계에서 필요할 때 추가합니다.
 	// - R2 증분 캐시(ISR): https://opennext.js.org/cloudflare/caching
 	// - 이미지 최적화(IMAGES 바인딩): https://opennext.js.org/cloudflare/howtos/image
-	// - D1(게시물·문의 데이터), R2(첨부파일) 바인딩
 }

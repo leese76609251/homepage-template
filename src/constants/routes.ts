@@ -7,10 +7,15 @@ export const USER_ROUTES = {
   home: "/",
   about: "/about",
   services: "/services",
+  /** 서비스소개의 특정 분야 탭으로 열기 (id: constants/services.ts의 SERVICE_FIELDS) */
+  serviceField: (id: string) => `/services?field=${id}`,
   esg: "/esg",
   news: "/news",
   newsDetail: (id: string | number) => `/news/${id}`,
   contact: "/contact",
+  // TODO: 정책 페이지는 아직 없습니다. src/app/(user)/privacy, terms 폴더를 만들어 연결합니다.
+  privacy: "/privacy",
+  terms: "/terms",
 } as const;
 
 export const ADMIN_ROUTES = {
@@ -19,6 +24,8 @@ export const ADMIN_ROUTES = {
   posts: "/admin/posts",
   postNew: "/admin/posts/new",
   postEdit: (id: string | number) => `/admin/posts/${id}`,
+  /** 파일 올리기 API (lib/admin/upload-client.ts) */
+  uploads: "/admin/uploads",
   inquiries: "/admin/inquiries",
   inquiryDetail: (id: string | number) => `/admin/inquiries/${id}`,
 } as const;
@@ -33,6 +40,6 @@ export const USER_NAV = [
 
 /** 관리자 사이드바 메뉴 (Figma Admin Sidebar 기준) */
 export const ADMIN_NAV = [
-  { label: "게시물 관리", href: ADMIN_ROUTES.posts },
-  { label: "문의 관리", href: ADMIN_ROUTES.inquiries },
+  { label: "게시물 관리", href: ADMIN_ROUTES.posts, icon: "article" },
+  { label: "문의 관리", href: ADMIN_ROUTES.inquiries, icon: "mail" },
 ] as const;

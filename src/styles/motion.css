@@ -8,6 +8,9 @@
  *     </div>
  *   </div>
  *   반대 방향: marquee-track--reverse 클래스를 추가합니다.
+ *
+ * scroll-line: 히어로 스크롤 표시 선. ::after(흰색)가 위→아래로 채워졌다가 위→아래로 비워지길 반복합니다.
+ *   <span class="scroll-line relative ... after:animate-scroll-line" />
  */
 
 @layer components {
@@ -28,7 +31,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .marquee-track {
+  .marquee-track,
+  .scroll-line::after {
     animation: none;
   }
 }

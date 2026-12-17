@@ -8,13 +8,14 @@
  *   간격: p-4(16px), gap-6(24px), px-gutter, py-section, w-sidebar
  *   컨테이너: max-w-content(1440), max-w-article(960)
  *   타이포: text-heading-1, text-body-m, text-eyebrow (크기·행간·자간·굵기 한 번에 적용)
+ *          text-display-*, text-heading-*은 글꼴(font-heading)까지 함께 적용됩니다(파일 하단 @utility).
  */
 
 @theme static {
   /* ── Font ─────────────────────────────────────────────── */
-  --font-sans:
-    var(--font-noto-sans-kr), "Noto Sans KR", -apple-system, BlinkMacSystemFont,
-    "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --font-sans: var(--font-noto-sans-kr), "Noto Sans KR", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  /* Display·Heading 전용 (Figma Text Styles: Display/1, Heading/1~4) → font-heading */
+  --font-heading: var(--font-nexon-lv1-gothic), "NEXON Lv1 Gothic", var(--font-sans);
 
   /* ── Primitives (Figma: Primitives) ───────────────────── */
   --color-gray-*: initial; /* Tailwind 기본 gray를 Figma 값으로 교체 */
@@ -34,6 +35,7 @@
   --color-accent-400: #4d7cff;
   --color-accent-500: #1f5bff;
   --color-accent-600: #1747d6;
+  --color-danger-500: #e5484d; /* 오류(입력 검사 실패) 전용 */
 
   /* ── Semantic: color/bg/* → bg-{name} ─────────────────── */
   --background-color-default: var(--color-white);
@@ -52,6 +54,7 @@
   --text-color-inverse: var(--color-white);
   --text-color-inverse-secondary: var(--color-gray-300);
   --text-color-accent: var(--color-accent-500);
+  --text-color-danger: var(--color-danger-500); /* 폼 오류 문구 → text-danger */
   --text-color-icon-primary: var(--color-gray-900);
   --text-color-icon-inverse: var(--color-white);
   --text-color-icon-accent: var(--color-accent-500);
@@ -61,6 +64,7 @@
   --border-color-strong: var(--color-gray-900);
   --border-color-inverse: var(--color-gray-700);
   --border-color-inverse-strong: var(--color-white);
+  --border-color-danger: var(--color-danger-500); /* 폼 오류 칸 → border-danger */
 
   /* ── Spacing ──────────────────────────────────────────────
    * spacing/1~30: Tailwind 기본 숫자 스케일(--spacing: 4px) 그대로 사용 → p-4 = 16px
@@ -71,6 +75,7 @@
   /* spacing/gutter: 좌우 여백 → px-gutter (padding 전용)
      콘텐츠 폭이 1440px을 넘지 않도록 계산합니다. 1920px 화면에서 240px(Figma 값)이 됩니다. */
   --spacing-sidebar: 280px; /* spacing/sidebar: 관리자 사이드바 폭 → w-sidebar */
+  --spacing-header: 96px; /* 사용자 헤더 높이 → h-header, pt-header (반응형 값은 base.css) */
 
   /* ── Container ────────────────────────────────────────── */
   --container-content: 1440px; /* 본문 최대 폭 → max-w-content */
@@ -83,27 +88,31 @@
   --radius-full: 9999px;
 
   /* ── Typography (Figma Text Styles) ───────────────────── */
-  --text-display-1: 6rem; /* 96px */
+  /* display·heading은 화면 폭에 따라 커지는 clamp 값입니다(큰 글자가 좁은 화면에서 줄바꿈되어 레이아웃이 무너지는 것 방지).
+   * 뷰포트 360px에서 최소값 → 1920px(Figma 데스크톱 프레임)에서 최대값(= Figma 크기)까지 직선으로 커집니다.
+   * 식: clamp(최소, 절편rem + 기울기vw, 최대) — rem을 섞어 브라우저 글자 크기 설정(확대)도 반영됩니다.
+   * 크기를 바꿀 때는 최소·최대만 정하고 기울기 = (최대-최소)/1560×100vw, 절편 = 최소 - 기울기×360 으로 다시 계산합니다. */
+  --text-display-1: clamp(3rem, 2.3077rem + 3.0769vw, 6rem); /* 48 → 96px */
   --text-display-1--line-height: 1.2;
   --text-display-1--letter-spacing: -0.025em;
   --text-display-1--font-weight: 700;
 
-  --text-heading-1: 4rem; /* 64px */
+  --text-heading-1: clamp(2.5rem, 2.1538rem + 1.5385vw, 4rem); /* 40 → 64px */
   --text-heading-1--line-height: 1.3;
   --text-heading-1--letter-spacing: -0.02em;
   --text-heading-1--font-weight: 700;
 
-  --text-heading-2: 3rem; /* 48px */
+  --text-heading-2: clamp(2rem, 1.7692rem + 1.0256vw, 3rem); /* 32 → 48px */
   --text-heading-2--line-height: 1.35;
   --text-heading-2--letter-spacing: -0.015em;
   --text-heading-2--font-weight: 700;
 
-  --text-heading-3: 2.25rem; /* 36px */
+  --text-heading-3: clamp(1.75rem, 1.6346rem + 0.5128vw, 2.25rem); /* 28 → 36px */
   --text-heading-3--line-height: 1.4;
   --text-heading-3--letter-spacing: -0.01em;
   --text-heading-3--font-weight: 700;
 
-  --text-heading-4: 1.75rem; /* 28px */
+  --text-heading-4: clamp(1.5rem, 1.4423rem + 0.2564vw, 1.75rem); /* 24 → 28px */
   --text-heading-4--line-height: 1.4;
   --text-heading-4--letter-spacing: -0.005em;
   --text-heading-4--font-weight: 700;
@@ -175,5 +184,81 @@
     to {
       transform: translate3d(-50%, 0, 0);
     }
+  }
+
+  /*
+   * scroll-line: 스크롤 표시 선 → animate-scroll-line (2s 반복)
+   * 0.4s 비어 있음 → 0.4s 위→아래로 채움 → 0.6s 유지 → 0.6s 위→아래로 비움. 채움·비움 ease in-out.
+   * 유지 구간(scaleY 1)에서 기준점을 top → bottom으로 바꿔, 줄어들 때 윗부분부터 사라집니다.
+   */
+  --animate-scroll-line: scroll-line 2s infinite;
+
+  @keyframes scroll-line {
+    0% {
+      transform: scaleY(0);
+      transform-origin: top;
+      animation-timing-function: var(--ease-motion);
+    }
+    20% {
+      transform: scaleY(0);
+      transform-origin: top;
+      animation-timing-function: var(--ease-motion);
+    }
+    40% {
+      transform: scaleY(1);
+      transform-origin: top;
+    }
+    70% {
+      transform: scaleY(1);
+      transform-origin: bottom;
+      animation-timing-function: var(--ease-motion);
+    }
+    100% {
+      transform: scaleY(0);
+      transform-origin: bottom;
+    }
+  }
+}
+
+/*
+ * Display·Heading 텍스트 스타일에 글꼴까지 묶습니다.
+ * Tailwind의 --text-* 토큰은 font-family를 지원하지 않아, 같은 이름의 유틸리티에 font-family를 덧붙입니다.
+ * 반응형(md:text-heading-2 등)에서도 함께 따라갑니다. 다른 글꼴이 필요하면 font-sans 등을 같이 지정합니다.
+ */
+@utility text-display-1 {
+  font-family: var(--font-heading);
+}
+@utility text-heading-1 {
+  font-family: var(--font-heading);
+}
+@utility text-heading-2 {
+  font-family: var(--font-heading);
+}
+@utility text-heading-3 {
+  font-family: var(--font-heading);
+}
+@utility text-heading-4 {
+  font-family: var(--font-heading);
+}
+
+/*
+ * 레이아웃 그리드: 본문 폭(px-gutter 안쪽, 최대 1440px)을 모바일 4 · 태블릿(md) 8 · 데스크톱(lg) 12 칸으로 나눕니다.
+ * 가로로 나란히 놓이는 영역의 너비는 고정 px 대신 칸 수(col-span-*, col-start-*)로 정합니다.
+ * 칸 사이 간격(gutter)은 두지 않습니다. 영역 사이를 띄울 때는 빈 칸을 하나 건너뜁니다(예: lg:col-start-7).
+ *   <div class="grid-layout gap-y-10">
+ *     <div class="col-span-full lg:col-span-5">제목</div>
+ *     <div class="col-span-full lg:col-span-6 lg:col-start-7">본문</div>
+ *   </div>
+ * 안쪽 요소를 같은 칸에 맞출 때는 grid-cols-subgrid를 씁니다.
+ */
+@utility grid-layout {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+
+  @variant md {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+  }
+  @variant lg {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
   }
 }

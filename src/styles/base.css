@@ -9,6 +9,8 @@
     --gutter-min: 20px;
     /* 섹션 상하 여백 (PC 160px = Figma spacing/section) */
     --spacing-section: 80px;
+    /* 사용자 헤더 높이 (PC 96px = Figma Header) */
+    --spacing-header: 64px;
 
     @variant md {
       --gutter-min: 40px;
@@ -18,6 +20,7 @@
     @variant lg {
       --gutter-min: 64px;
       --spacing-section: 160px;
+      --spacing-header: 96px;
     }
 
     @variant xl {
