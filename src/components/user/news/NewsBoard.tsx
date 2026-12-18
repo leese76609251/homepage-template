@@ -9,14 +9,16 @@
  * - 카드 그리드는 조건이 바뀔 때마다 다시 그려 등장 애니메이션을 재생합니다(key).
  */
 import Form from "next/form";
-import Link from "next/link";
 import { Icon } from "@/components/common/Icon";
+import { LocaleLink } from "@/components/common/LocaleLink";
 import { BoardScrollAnchor } from "@/components/user/BoardScrollAnchor";
 import { NewsCard } from "@/components/user/NewsCard";
 import { Pagination } from "@/components/user/Pagination";
+import { localePath } from "@/constants/locales";
 import { NEWS_CATEGORIES, type NewsCategoryId } from "@/constants/news";
 import { USER_ROUTES } from "@/constants/routes";
 import { cn } from "@/lib/cn";
+import { getLocale, getMessages } from "@/lib/i18n/server";
 import { MotionScope, Reveal } from "@/lib/motion";
 import { getNewsList } from "@/lib/news";
 
@@ -43,14 +45,23 @@ function newsListHref({ category, query, page }: { category?: NewsCategoryId; qu
 }
 
 export async function NewsBoard({ category, query, page: requestedPage }: NewsBoardProps) {
+  const locale = await getLocale();
+  const { news } = await getMessages();
+  const t = news.board;
+  const searchAction = localePath(locale, USER_ROUTES.news);
   const {
     items: pagePosts,
     total,
     page,
     totalPages,
-  } = await getNewsList({ category, query, page: requestedPage, pageSize: NEWS_PAGE_SIZE });
-  const tabs = [{ id: undefined, label: "전체" }, ...NEWS_CATEGORIES];
+  } = await getNewsList({ locale, category, query, page: requestedPage, pageSize: NEWS_PAGE_SIZE });
+  const tabs = [
+    { id: undefined, label: t.all },
+    ...NEWS_CATEGORIES.map((c) => ({ id: c.id, label: c.label[locale] })),
+  ];
   const listKey = `${category ?? "all"}|${query}|${page}`;
+  // "전체 {n}건" → 숫자 앞뒤 글자
+  const [countBefore, countAfter] = (query ? t.searchTotal : t.total).split("{n}");
 
   return (
     <>
@@ -58,13 +69,13 @@ export async function NewsBoard({ category, query, page: requestedPage }: NewsBo
 
       {/* Category Tab: 서비스소개 Sub Tab과 같은 모양. 페이지 이동 링크라 tablist 대신 nav + aria-current를 씁니다.
           모바일은 4칸을 똑같이 나눠 한 줄에 넣고(flex-1), md부터 Figma처럼 가운데 정렬합니다. */}
-      <nav id={BOARD_ID} aria-label="뉴스 분류" className="scroll-mt-header border-b border-default bg-default">
+      <nav id={BOARD_ID} aria-label={t.tabsLabel} className="scroll-mt-header border-b border-default bg-default">
         <ul className="flex justify-center px-2 sm:px-gutter md:gap-4 lg:gap-8">
           {tabs.map((tab) => {
             const selected = tab.id === category;
             return (
               <li key={tab.label} className="flex min-w-0 flex-1 md:flex-none">
-                <Link
+                <LocaleLink
                   href={newsListHref({ category: tab.id, query })}
                   scroll={false}
                   aria-current={selected ? "page" : undefined}
@@ -75,7 +86,7 @@ export async function NewsBoard({ category, query, page: requestedPage }: NewsBo
                   )}
                 >
                   {tab.label}
-                </Link>
+                </LocaleLink>
               </li>
             );
           })}
@@ -87,7 +98,7 @@ export async function NewsBoard({ category, query, page: requestedPage }: NewsBo
         className="flex flex-col items-center gap-16 px-gutter pt-16 pb-section md:gap-20 md:pt-20 lg:gap-24 lg:pt-30"
       >
         <h2 id="news-list-title" className="sr-only">
-          {tabs.find((tab) => tab.id === category)?.label} 목록
+          {t.listTitle.replace("{label}", tabs.find((tab) => tab.id === category)?.label ?? t.all)}
         </h2>
 
         <div className="flex w-full flex-col gap-8 md:gap-10 lg:gap-12">
@@ -97,32 +108,33 @@ export async function NewsBoard({ category, query, page: requestedPage }: NewsBo
             className="flex flex-col-reverse gap-6 md:flex-row md:items-center md:justify-between md:gap-8"
           >
             <p role="status" className="text-body-m text-secondary">
-              {query ? "검색 결과 " : "전체 "}
-              <strong className="font-bold text-primary">{total}</strong>건
+              {countBefore}
+              <strong className="font-bold text-primary">{total.toLocaleString(locale)}</strong>
+              {countAfter}
             </p>
             {/* 검색: GET 방식(/news?category=…&q=…). key로 주소가 바뀌면 입력값을 다시 맞춥니다. */}
             <Form
               key={listKey}
-              action={USER_ROUTES.news}
+              action={searchAction}
               scroll={false}
               role="search"
               className="flex h-12 w-full items-center rounded-full border border-default pr-2 pl-6 transition-colors duration-300 focus-within:border-strong md:w-[360px]"
             >
               {category && <input type="hidden" name="category" value={category} />}
               <label htmlFor="news-search" className="sr-only">
-                뉴스 검색어
+                {t.searchLabel}
               </label>
               <input
                 id="news-search"
                 type="search"
                 name="q"
                 defaultValue={query}
-                placeholder="검색어를 입력하세요"
+                placeholder={t.searchPlaceholder}
                 className="min-w-0 flex-1 bg-transparent text-body-s text-primary outline-none placeholder:text-tertiary [&::-webkit-search-cancel-button]:hidden"
               />
               <button
                 type="submit"
-                aria-label="검색"
+                aria-label={t.searchButton}
                 className="flex size-10 shrink-0 items-center justify-center rounded-full text-primary transition-colors duration-300 hover:bg-muted"
               >
                 <Icon name="search" className="size-5" />
@@ -144,12 +156,17 @@ export async function NewsBoard({ category, query, page: requestedPage }: NewsBo
             </Reveal>
           ) : (
             <p className="border-y border-default py-20 text-center text-body-m text-tertiary md:py-24">
-              {query ? `‘${query}’에 대한 검색 결과가 없습니다.` : "등록된 게시물이 없습니다."}
+              {query ? t.noResults.replace("{query}", query) : t.empty}
             </p>
           )}
         </div>
 
-        <Pagination page={page} totalPages={totalPages} getHref={(p) => newsListHref({ category, query, page: p })} />
+        <Pagination
+          page={page}
+          totalPages={totalPages}
+          getHref={(p) => newsListHref({ category, query, page: p })}
+          labels={news.pagination}
+        />
       </MotionScope>
     </>
   );

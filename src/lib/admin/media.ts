@@ -77,10 +77,11 @@ export async function removeUnusedMedia(keys: string[]): Promise<void> {
   if (keys.length === 0) return;
   const { DB, MEDIA } = await bindings();
   const list = JSON.stringify(keys);
-  // 본문을 복사해 여러 글이 같은 파일을 쓸 수 있으므로, 남은 글에서 쓰는 파일은 지우지 않습니다.
+  // 본문을 복사해 여러 글(또는 한 글의 여러 언어 버전)이 같은 파일을 쓸 수 있으므로, 남은 글에서 쓰는 파일은 지우지 않습니다.
   const { results } = await DB.prepare(
     `SELECT k.value AS key FROM json_each(?1) AS k
      WHERE NOT EXISTS (SELECT 1 FROM posts WHERE instr(COALESCE(body, ''), k.value) > 0 OR instr(COALESCE(thumbnail, ''), k.value) > 0)
+       AND NOT EXISTS (SELECT 1 FROM post_translations WHERE instr(COALESCE(body, ''), k.value) > 0)
        AND NOT EXISTS (SELECT 1 FROM post_attachments WHERE instr(url, k.value) > 0)`,
   )
     .bind(list)

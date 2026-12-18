@@ -6,9 +6,9 @@
  *
  * - label은 필수입니다(aria-label·툴팁). 화면에는 아이콘만 보입니다.
  */
-import Link from "next/link";
 import type { ButtonHTMLAttributes } from "react";
 import { Icon, type IconName } from "@/components/common/Icon";
+import { LocaleLink } from "@/components/common/LocaleLink";
 import { cn } from "@/lib/cn";
 
 type IconButtonBase = { icon: IconName; label: string; className?: string };
@@ -25,9 +25,9 @@ export function IconButton({ icon, label, className, href, ...buttonProps }: Ico
 
   if (href !== undefined) {
     return (
-      <Link href={href} aria-label={label} title={label} className={classes}>
+      <LocaleLink href={href} aria-label={label} title={label} className={classes}>
         {content}
-      </Link>
+      </LocaleLink>
     );
   }
   return (

@@ -12,9 +12,10 @@
  * - animated={false}: 애니메이션 없이 일반 <li>로 렌더링합니다(Reveal group 밖에서 쓸 때).
  */
 import Image from "next/image";
-import Link from "next/link";
+import { LocaleLink } from "@/components/common/LocaleLink";
 import { USER_ROUTES } from "@/constants/routes";
 import { formatNewsDate, getCategoryLabel, type NewsListItem } from "@/constants/news";
+import { getLocale } from "@/lib/i18n/server";
 import { RevealItem } from "@/lib/motion";
 import { isMediaUrl } from "@/lib/upload";
 
@@ -25,9 +26,10 @@ export interface NewsCardProps {
   animated?: boolean;
 }
 
-export function NewsCard({ post, headingLevel: Heading = "h3", animated = true }: NewsCardProps) {
+export async function NewsCard({ post, headingLevel: Heading = "h3", animated = true }: NewsCardProps) {
+  const locale = await getLocale();
   const content = (
-    <Link href={USER_ROUTES.newsDetail(post.id)} className="group flex flex-col py-5 md:gap-5 md:py-0 lg:gap-6">
+    <LocaleLink href={USER_ROUTES.newsDetail(post.id)} className="group flex flex-col py-5 md:gap-5 md:py-0 lg:gap-6">
       <div className="relative hidden aspect-[464/290] overflow-hidden md:block rounded-2xl bg-muted">
         {/* 썸네일이 없으면 회색 상자만 보입니다. 모바일에서는 숨겨져 이미지를 내려받지 않습니다(lazy). */}
         {post.image && (
@@ -42,13 +44,13 @@ export function NewsCard({ post, headingLevel: Heading = "h3", animated = true }
         )}
       </div>
       <div className="flex flex-col gap-2">
-        <span className="text-label-m text-accent">{getCategoryLabel(post.category)}</span>
+        <span className="text-label-m text-accent">{getCategoryLabel(post.category, locale)}</span>
         <Heading className="line-clamp-2 text-title-2 text-primary">{post.title}</Heading>
         <time dateTime={post.date} className="text-caption text-tertiary">
-          {formatNewsDate(post.date)}
+          {formatNewsDate(post.date, locale)}
         </time>
       </div>
-    </Link>
+    </LocaleLink>
   );
   const itemClass = "border-b border-default md:border-b-0";
   return animated ? (

@@ -1,33 +1,20 @@
 /**
  * 메인 ESG — Figma 메인 > ESG (3대 축 카드 + 하단 marquee 문구)
+ * 문구는 messages의 home.esg에서 수정합니다. marquee 문구는 언어와 상관없이 같습니다.
  */
 import { Button } from "@/components/common/Button";
 import { PillarCard } from "@/components/user/PillarCard";
 import { SectionTitle } from "@/components/user/SectionTitle";
 import { USER_ROUTES } from "@/constants/routes";
+import { getMessages } from "@/lib/i18n/server";
 import { MotionScope, Reveal, RevealItem } from "@/lib/motion";
 
-const PILLARS = [
-  {
-    letter: "E",
-    title: "Environment · 환경",
-    description: "탄소 배출 저감과 자원 순환을 통해 환경 영향을 최소화합니다.",
-  },
-  {
-    letter: "S",
-    title: "Social · 사회",
-    description: "안전한 일터와 지역사회 상생으로 함께 성장합니다.",
-  },
-  {
-    letter: "G",
-    title: "Governance · 지배구조",
-    description: "투명하고 윤리적인 의사결정으로 신뢰를 지켜갑니다.",
-  },
-] as const;
+const PILLARS = ["E", "S", "G"] as const;
 
 const MARQUEE_TEXT = "SUSTAINABLE GROWTH  ·  TRUSTED PARTNER  ·  BETTER TOMORROW  ·";
 
-export function EsgSection() {
+export async function EsgSection() {
+  const { esg: t } = (await getMessages()).home;
   return (
     <MotionScope aria-labelledby="esg-title" className="overflow-hidden bg-inverse py-section">
       <div className="flex flex-col gap-10 px-gutter md:gap-12 lg:gap-16">
@@ -41,25 +28,20 @@ export function EsgSection() {
               id="esg-title"
               theme="dark"
               eyebrow="ESG"
-              title={"지속 가능한 내일을 위한\nLEESE의 ESG 경영"}
-              description="환경, 사회, 지배구조 전 영역에서 책임 있는 경영으로 이해관계자와 함께 성장합니다."
+              title={t.title}
+              description={t.description}
             />
           </RevealItem>
           <RevealItem>
             <Button href={USER_ROUTES.esg} variant="outline-inverse" size="medium" mobileSize="small">
-              ESG 경영 보기
+              {t.link}
             </Button>
           </RevealItem>
         </Reveal>
 
         <Reveal as="ul" preset="group" order={2} className="grid gap-4 md:grid-cols-3 lg:gap-6">
-          {PILLARS.map((pillar) => (
-            <PillarCard
-              key={pillar.letter}
-              mark={pillar.letter}
-              title={pillar.title}
-              description={pillar.description}
-            />
+          {PILLARS.map((letter) => (
+            <PillarCard key={letter} mark={letter} {...t.pillars[letter]} />
           ))}
         </Reveal>
       </div>

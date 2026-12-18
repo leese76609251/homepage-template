@@ -35,7 +35,7 @@ export default async function AdminLoginPage({ searchParams }: PageProps<"/admin
         />
       </div>
       <p className="text-center text-caption text-tertiary">
-        © {new Date().getFullYear()} {COMPANY.copyright} 관리자 전용 페이지입니다.
+        © {new Date().getFullYear()} {COMPANY.ko.copyright} 관리자 전용 페이지입니다.
       </p>
     </main>
   );

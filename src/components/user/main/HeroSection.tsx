@@ -8,9 +8,11 @@
 import Image from "next/image";
 import { Button } from "@/components/common/Button";
 import { USER_ROUTES } from "@/constants/routes";
+import { getMessages } from "@/lib/i18n/server";
 import { MotionScope, Parallax, Reveal, RevealItem } from "@/lib/motion";
 
-export function HeroSection() {
+export async function HeroSection() {
+  const { hero: t } = (await getMessages()).home;
   return (
     <MotionScope className="relative isolate flex min-h-[80svh] flex-col justify-center overflow-hidden bg-inverse px-gutter pt-36 pb-section md:min-h-svh md:justify-end">
       <Parallax className="-z-20">
@@ -24,26 +26,22 @@ export function HeroSection() {
           <Reveal
             as="h1"
             order={1}
-            className="text-heading-3 text-inverse sm:text-heading-2 md:text-heading-1 lg:text-display-1"
+            className="text-heading-3 whitespace-pre-line text-inverse sm:text-heading-2 md:text-heading-1 lg:text-display-1"
           >
-            신뢰로 연결하고
-            <br />
-            기술로 앞서갑니다
+            {t.title}
           </Reveal>
-          <Reveal as="p" order={2} className="text-body-l text-inverse-secondary">
-            LEESE는 소재·에너지·물류 분야의 통합 솔루션으로{" "}
-            <br className="hidden sm:block" />
-            고객의 지속 가능한 성장을 함께 만들어 갑니다.
+          <Reveal as="p" order={2} className="text-body-l text-inverse-secondary sm:whitespace-pre-line">
+            {t.description}
           </Reveal>
           <Reveal preset="group" order={3} className="flex flex-wrap gap-x-5 gap-y-3 md:gap-4">
             <RevealItem>
               <Button href={USER_ROUTES.about} variant="accent" mobileSize="small">
-                회사 소개
+                {t.about}
               </Button>
             </RevealItem>
             <RevealItem>
               <Button href={USER_ROUTES.contact} variant="outline-inverse" mobileSize="small">
-                문의하기
+                {t.contact}
               </Button>
             </RevealItem>
           </Reveal>

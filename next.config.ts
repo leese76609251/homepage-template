@@ -1,7 +1,29 @@
 import type { NextConfig } from "next";
 import { initOpenNextCloudflareForDev } from "@opennextjs/cloudflare";
+import { DEFAULT_LOCALE, LOCALES, UNLOCALIZED_PATHS } from "./src/constants/locales";
+
+// 언어를 붙이지 않는 주소: 이미 언어가 있는 주소, 관리자·API·파일, 점(.)이 있는 주소(favicon.ico 등)
+const SKIP = `(?:${[...LOCALES, ...UNLOCALIZED_PATHS].join("|")})(?:/|$)|.*\\.`;
 
 const nextConfig: NextConfig = {
+  // 한국어는 주소에 언어를 쓰지 않습니다: /about → 화면은 app/(user)/[lang]의 /ko/about, 주소창은 /about 그대로
+  async rewrites() {
+    return {
+      beforeFiles: [
+        { source: "/", destination: `/${DEFAULT_LOCALE}` },
+        { source: `/:path((?!${SKIP}).*)`, destination: `/${DEFAULT_LOCALE}/:path` },
+      ],
+      afterFiles: [],
+      fallback: [],
+    };
+  },
+  // 같은 화면이 두 주소로 열리지 않게 /ko/about은 /about으로 보냅니다.
+  async redirects() {
+    return [
+      { source: `/${DEFAULT_LOCALE}`, destination: "/", permanent: true },
+      { source: `/${DEFAULT_LOCALE}/:path+`, destination: "/:path+", permanent: true },
+    ];
+  },
   turbopack: {
     rules: {
       // Google Material Icons SVG → React 컴포넌트 (SVGR)

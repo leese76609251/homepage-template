@@ -4,10 +4,10 @@
  * 엑셀에서 한글이 깨지지 않도록 UTF-8 BOM을 붙입니다.
  */
 import { getInquiryStatus, getInquiryTypeLabel, isInquiryStatus } from "@/constants/inquiry";
-import { getInquiriesForExport } from "@/lib/admin/inquiries";
+import { getInquiriesForExport, getInquiryLocaleName } from "@/lib/admin/inquiries";
 import { formatKstDateTime } from "@/lib/date";
 
-const COLUMNS = ["번호", "접수일시", "상태", "문의 유형", "회사명", "담당자", "연락처", "이메일", "제목", "문의 내용"];
+const COLUMNS = ["번호", "접수일시", "접수 언어", "상태", "문의 유형", "회사명", "담당자", "연락처", "이메일", "제목", "문의 내용"];
 
 /** 셀 값 처리: 따옴표 감싸기 + 수식으로 실행되지 않게 =, +, -, @ 로 시작하면 ' 를 붙입니다. */
 function cell(value: string | number | null): string {
@@ -29,6 +29,7 @@ export async function GET(request: Request) {
       [
         row.id,
         formatKstDateTime(row.created_at),
+        getInquiryLocaleName(row.locale),
         getInquiryStatus(row.status).label,
         getInquiryTypeLabel(row.type),
         row.company,

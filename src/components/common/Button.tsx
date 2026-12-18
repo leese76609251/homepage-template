@@ -11,11 +11,11 @@
  * size: large 60px · medium 48px.
  * mobileSize="small": md 미만에서 Figma Size=small(37px)로 줄입니다. outline 계열은 테두리·좌우 여백 없이 글자와 아이콘만 남습니다.
  *   보이는 크기는 그대로 두고 누르는 영역만 위아래 4px씩 넓혀 45px입니다(::after).
- * href가 있으면 next/link(download가 있으면 <a download>), 없으면 <button>으로 렌더링합니다.
+ * href가 있으면 LocaleLink(download가 있으면 <a download>), 없으면 <button>으로 렌더링합니다.
  */
-import Link from "next/link";
 import type { ButtonHTMLAttributes, ReactNode } from "react";
 import { Icon, type IconName } from "@/components/common/Icon";
+import { LocaleLink } from "@/components/common/LocaleLink";
 import { cn } from "@/lib/cn";
 
 export type ButtonVariant = "primary" | "accent" | "outline" | "outline-inverse";
@@ -99,9 +99,9 @@ export function Button({
       );
     }
     return (
-      <Link href={href} className={classes}>
+      <LocaleLink href={href} className={classes}>
         {content}
-      </Link>
+      </LocaleLink>
     );
   }
 
