@@ -12,6 +12,7 @@
  */
 import { getCloudflareContext } from "@opennextjs/cloudflare";
 import { getInquiryStatus, getInquiryTypeLabel, type InquiryStatusId } from "@/constants/inquiry";
+import { DEFAULT_LOCALE, LOCALE_NAMES, isLocale } from "@/constants/locales";
 import { formatKstDate } from "@/lib/date";
 import { maskPhone } from "@/lib/inquiry";
 import { requireAdmin } from "./session";
@@ -32,7 +33,12 @@ export interface InquiryRecord {
   created_at: string;
   manager: string | null;
   memo: string | null;
+  /** 접수한 화면의 언어 (ko · en) */
+  locale: string;
 }
+
+/** 접수 언어 이름 (한국어 · 영어). 알 수 없는 값은 한국어로 봅니다. */
+export const getInquiryLocaleName = (locale: string) => LOCALE_NAMES[isLocale(locale) ? locale : DEFAULT_LOCALE];
 
 /** 처리 이력 한 줄 */
 export interface InquiryEvent {
@@ -44,6 +50,7 @@ export interface InquiryEvent {
 /** 목록 화면에 넘기는 값 (연락처 가림) */
 export interface InquiryListItem {
   id: number;
+  localeName: string;
   typeLabel: string;
   company: string;
   name: string;
@@ -120,6 +127,7 @@ export async function getInquiryList(filter: InquiryFilter & { page: number }) {
 
   const items: InquiryListItem[] = results.map((row) => ({
     id: row.id,
+    localeName: getInquiryLocaleName(row.locale),
     typeLabel: getInquiryTypeLabel(row.type),
     company: row.company ?? "-",
     name: row.name,

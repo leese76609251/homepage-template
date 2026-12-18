@@ -1,4 +1,4 @@
--- 예시 게시물 24건 (기존 constants/news.ts 더미 데이터). 썸네일은 public/images/news/{id}.webp
+-- 한국어 예시 게시물 24건 (기존 constants/news.ts 더미 데이터). 영어 예시는 seeds/posts.en.sql. 썸네일은 public/images/news/{id}.webp
 -- 썸네일 출처(Unsplash License, https://unsplash.com/photos/{ID}): 1=jPLvaZ06uy0, 2=GWe0dlVD9e0, 3=i_mY2Y62vh0, 4=vIluu0IH6Ps, 5=m0B-uK0GNAM, 6=SF9R1xOQx6g, 7=lgkareDEqKg, 8=K_SJaJqwvG8, 9=-IaTiYqRTL8, 10=tX-A7eBc45Q, 11=dEe2r9CmoAo, 12=lGrYPbLF4p4, 13=hHDGv1W5IBc, 14=lWWWz8YOz_A, 15=xoSw4kQMgbk, 16=tRvuRPE8cr4, 17=wnpf3Q5pkXA, 18=ykgLX_CwtDw, 19=NEIfsHMjHSQ, 20=WUJmdr8pNwk, 21=MyfJWbVzeWM, 22=28b8xlTT5t4, 23=x8ZStukS2PM, 24=gdCwuKCuJWY
 -- 로컬: npm run db:seed:local / 원격(배포 DB): npm run db:seed:posts:remote
 -- 이미 있는 id는 건너뜁니다(INSERT OR IGNORE). 다시 넣으려면 해당 게시물을 먼저 지웁니다.

@@ -3,10 +3,10 @@
 /**
  * 서비스소개 분야 탭 + Services 영역 — Figma '서비스소개 - 분야 탭' > Sub Tab · Services
  *
- *   <ServiceExplorer initialFieldId={field.id} />
+ *   <ServiceExplorer fields={getServiceFields(t.fields)} label={t.fieldsLabel} initialFieldId="energy" />
  *
  * - 탭 줄은 헤더 바로 아래에 붙는 sticky입니다. 이 컴포넌트(= Services 영역) 안에서만 붙어 있고, Services가 끝나면 함께 올라갑니다.
- * - 탭을 누르면 페이지 이동 없이 Services 내용만 해당 분야로 바뀝니다(데이터: constants/services.ts).
+ * - 탭을 누르면 페이지 이동 없이 Services 내용만 해당 분야로 바뀝니다(데이터: constants/services.ts + messages의 services).
  * - 주소의 ?field= 도 함께 바꿔(history.replaceState) 새로고침·공유 시 같은 분야가 열립니다.
  * - 탭이 붙어 있는 상태(Services 중간)에서 바꾸면, 새 분야를 처음부터 읽도록 Services 시작 위치로 스크롤합니다.
  * - Services는 분야가 바뀌면 다시 그려지며 fade-in 되고, 안쪽 블록 애니메이션도 처음부터 다시 재생됩니다.
@@ -15,29 +15,33 @@
 import { useId, useRef, useState, type KeyboardEvent } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import { useLenis } from "lenis/react";
-import { SERVICE_FIELDS, getServiceField } from "@/constants/services";
+import type { ServiceField, ServiceFieldId } from "@/constants/services";
 import { cn } from "@/lib/cn";
 import { MOTION_DURATION, MOTION_EASE } from "@/lib/motion";
 import { ServiceContent } from "./ServiceContent";
 
 interface ServiceExplorerProps {
+  /** 탭 순서대로 놓인 분야 목록 */
+  fields: readonly ServiceField[];
+  /** 탭 목록의 이름 (스크린 리더용) */
+  label: string;
   /** 처음 선택할 분야 id (페이지의 ?field= 값) */
-  initialFieldId: string;
+  initialFieldId: ServiceFieldId;
 }
 
-export function ServiceExplorer({ initialFieldId }: ServiceExplorerProps) {
+export function ServiceExplorer({ fields, label, initialFieldId }: ServiceExplorerProps) {
   const [fieldId, setFieldId] = useState(initialFieldId);
   const rootRef = useRef<HTMLDivElement>(null);
   const lenis = useLenis();
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const reduceMotion = useReducedMotion();
   const baseId = useId();
-  const field = getServiceField(fieldId);
-  const activeIndex = SERVICE_FIELDS.indexOf(field);
-  const last = SERVICE_FIELDS.length - 1;
+  const activeIndex = fields.findIndex((item) => item.id === fieldId);
+  const field = fields[activeIndex];
+  const last = fields.length - 1;
 
   const select = (index: number, focus = false) => {
-    const next = SERVICE_FIELDS[index];
+    const next = fields[index];
     if (!next) return;
     setFieldId(next.id);
     if (focus) tabRefs.current[index]?.focus({ preventScroll: true });
@@ -80,11 +84,11 @@ export function ServiceExplorer({ initialFieldId }: ServiceExplorerProps) {
       <div className="sticky top-header z-40 border-b border-default bg-default">
         <div
           role="tablist"
-          aria-label="사업 분야"
+          aria-label={label}
           onKeyDown={onKeyDown}
           className="flex justify-center px-2 sm:px-gutter md:gap-4 lg:gap-8"
         >
-          {SERVICE_FIELDS.map((item, index) => {
+          {fields.map((item, index) => {
             const selected = index === activeIndex;
             return (
               <button

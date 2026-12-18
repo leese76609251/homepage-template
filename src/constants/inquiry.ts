@@ -1,14 +1,16 @@
 /**
  * 문의 유형 — 문의하기 폼의 선택 항목이자 관리자 문의 관리의 분류입니다.
- * id는 저장값이라 바꾸지 않습니다. 화면 문구(label)만 자유롭게 고칩니다.
+ * id는 저장값이라 바꾸지 않습니다. 화면 문구(label)만 언어별로 자유롭게 고칩니다.
  */
+import type { Locale } from "./locales";
+
 export const INQUIRY_TYPES = [
-  { id: "project", label: "프로젝트 상담" },
-  { id: "quote", label: "견적 요청" },
-  { id: "partnership", label: "제휴·협력 제안" },
-  { id: "recruit", label: "채용 문의" },
-  { id: "etc", label: "기타" },
-] as const;
+  { id: "project", label: { ko: "프로젝트 상담", en: "Project consultation" } },
+  { id: "quote", label: { ko: "견적 요청", en: "Request for quotation" } },
+  { id: "partnership", label: { ko: "제휴·협력 제안", en: "Partnership proposal" } },
+  { id: "recruit", label: { ko: "채용 문의", en: "Careers" } },
+  { id: "etc", label: { ko: "기타", en: "Other" } },
+] as const satisfies readonly { id: string; label: Record<Locale, string> }[];
 
 export type InquiryTypeId = (typeof INQUIRY_TYPES)[number]["id"];
 
@@ -33,9 +35,9 @@ export function getInquiryStatus(id: string) {
   return INQUIRY_STATUSES.find((s) => s.id === id) ?? INQUIRY_STATUSES[0];
 }
 
-/** 저장값 → 문의 유형 이름. 목록에서 사라진 유형은 저장값을 그대로 보여 줍니다. */
+/** 저장값 → 문의 유형 이름(관리자 화면용, 한국어). 목록에서 사라진 유형은 저장값을 그대로 보여 줍니다. */
 export function getInquiryTypeLabel(id: string): string {
-  return INQUIRY_TYPES.find((t) => t.id === id)?.label ?? id;
+  return INQUIRY_TYPES.find((t) => t.id === id)?.label.ko ?? id;
 }
 
 /**

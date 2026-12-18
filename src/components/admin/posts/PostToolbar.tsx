@@ -31,7 +31,7 @@ export interface PostToolbarProps {
 }
 
 export function PostToolbar({ category, query, counts }: PostToolbarProps) {
-  const tabs = [{ id: undefined, label: "전체" }, ...NEWS_CATEGORIES].map((tab) => ({
+  const tabs = [{ id: undefined, label: "전체" }, ...NEWS_CATEGORIES.map((c) => ({ id: c.id, label: c.label.ko }))].map((tab) => ({
     label: tab.label,
     count: tab.id ? counts.byCategory[tab.id] : counts.all,
     href: postListHref({ category: tab.id, query }),

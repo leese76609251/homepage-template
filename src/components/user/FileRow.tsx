@@ -11,6 +11,7 @@
  * - '다운로드' 버튼이 여러 개라 스크린 리더용으로 파일 이름·형식·용량을 덧붙입니다.
  */
 import { Button } from "@/components/common/Button";
+import { getMessages } from "@/lib/i18n/server";
 import { RevealItem } from "@/lib/motion";
 
 export interface FileRowProps {
@@ -25,7 +26,8 @@ export interface FileRowProps {
 
 const rowClass = "flex items-center justify-between gap-4 border-b border-default py-4";
 
-export function FileRow({ title, format, size, href, downloadName, animated = true }: FileRowProps) {
+export async function FileRow({ title, format, size, href, downloadName, animated = true }: FileRowProps) {
+  const { common } = await getMessages();
   const content = (
     <>
       <div className="flex min-w-0 flex-col gap-1 md:gap-2">
@@ -35,7 +37,7 @@ export function FileRow({ title, format, size, href, downloadName, animated = tr
         </p>
       </div>
       <Button href={href} download={downloadName ?? true} variant="outline" size="medium" mobileSize="small" icon="file_download">
-        다운로드
+        {common.download}
         <span className="sr-only">
           {" "}
           {title} ({format}, {size})

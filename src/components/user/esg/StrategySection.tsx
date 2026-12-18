@@ -5,6 +5,7 @@
  * - Image: effect fade-in, order 1
  * - Text: preset group, order 2 (Head → 설명 → 특징 목록 순차)
  *
+ * - 순서·이미지는 STRATEGIES, 문구는 messages의 esg.strategy에서 수정합니다.
  * - 너비는 레이아웃 그리드 칸 수로 정합니다(이미지 6칸 + 빈 1칸 + 텍스트 5칸).
  * - 모바일·태블릿은 이미지 → 텍스트 순으로 쌓고, 데스크톱에서 홀수 행만 좌우를 뒤집습니다.
  * - 데스크톱에서 행 높이는 텍스트가 정하고, 이미지는 9:7 비율을 기본으로 하되 텍스트 높이를 넘지 않습니다(세로 가운데 정렬).
@@ -12,48 +13,25 @@
 import Image from "next/image";
 import { Icon } from "@/components/common/Icon";
 import { cn } from "@/lib/cn";
+import { getMessages } from "@/lib/i18n/server";
 import { MotionScope, Reveal, RevealItem } from "@/lib/motion";
 
-interface StrategyItem {
-  key: "E" | "S" | "G";
-  title: string;
-  description: string;
-  features: string[];
-  image: string;
-}
+const STRATEGIES = [
+  { key: "E", image: "/images/esg/environment.webp" },
+  { key: "S", image: "/images/esg/social.webp" },
+  { key: "G", image: "/images/esg/governance.webp" },
+] as const;
 
-const STRATEGIES: StrategyItem[] = [
-  {
-    key: "E",
-    title: "환경 경영",
-    description: "기후 변화 대응과 자원 순환을 핵심 과제로 삼아 사업 전 과정의 환경 영향을 줄여 나갑니다.",
-    features: ["2040 탄소 중립 로드맵 수립", "사업장 재생에너지 전환 확대", "폐기물 재활용률 95% 달성"],
-    image: "/images/esg/environment.webp",
-  },
-  {
-    key: "S",
-    title: "사회적 책임",
-    description: "임직원의 안전과 성장, 협력사와의 상생, 지역사회 공헌으로 함께 성장하는 가치를 만듭니다.",
-    features: ["중대재해 Zero 안전보건 경영", "협력사 동반성장 프로그램 운영", "지역사회 교육·환경 봉사 활동"],
-    image: "/images/esg/social.webp",
-  },
-  {
-    key: "G",
-    title: "투명한 지배구조",
-    description: "독립적인 이사회 운영과 윤리경영으로 이해관계자의 신뢰를 높입니다.",
-    features: ["사외이사 과반의 독립적 이사회", "ESG 위원회 및 리스크 관리 체계", "윤리경영 및 내부 신고 제도 운영"],
-    image: "/images/esg/governance.webp",
-  },
-];
-
-export function StrategySection() {
+export async function StrategySection() {
+  const { strategy: t } = (await getMessages()).esg;
   return (
     <section
-      aria-label="ESG 추진 전략"
+      aria-label={t.label}
       className="flex flex-col gap-section px-gutter pt-10 pb-section md:pt-12 lg:pt-16"
     >
       {STRATEGIES.map((item, index) => {
         const reversed = index % 2 === 1;
+        const text = t.items[item.key];
         const titleId = `esg-strategy-${item.key.toLowerCase()}`;
 
         return (
@@ -88,14 +66,14 @@ export function StrategySection() {
               <RevealItem className="flex flex-col gap-3 lg:gap-4">
                 <p className="text-eyebrow text-accent">{item.key}</p>
                 <h3 id={titleId} className="text-heading-4 text-primary md:text-heading-3 lg:text-heading-2">
-                  {item.title}
+                  {text.title}
                 </h3>
               </RevealItem>
               <RevealItem as="p" className="text-body-l text-secondary">
-                {item.description}
+                {text.description}
               </RevealItem>
               <RevealItem as="ul">
-                {item.features.map((feature) => (
+                {text.features.map((feature) => (
                   <li key={feature} className="flex items-center gap-2 border-b border-default py-3 md:py-4">
                     <Icon name="check" className="size-5 shrink-0 text-accent" />
                     <span className="text-body-m text-primary">{feature}</span>

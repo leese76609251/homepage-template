@@ -53,9 +53,11 @@ const getServerRow = () => false;
 interface HistorySliderProps {
   /** 최신 연도가 먼저 오도록 내림차순으로 넘깁니다(Figma Year List 순서). */
   entries: readonly HistoryEntry[];
+  /** 연도 목록의 이름 (스크린 리더용) */
+  yearsLabel: string;
 }
 
-export function HistorySlider({ entries }: HistorySliderProps) {
+export function HistorySlider({ entries, yearsLabel }: HistorySliderProps) {
   const [active, setActive] = useState(0);
   const activeRef = useRef(0); // 휠 핸들러에서 즉시 읽는 현재 값(렌더 전에도 최신)
   const row = useSyncExternalStore(subscribeRow, getRow, getServerRow);
@@ -189,7 +191,7 @@ export function HistorySlider({ entries }: HistorySliderProps) {
           <ol
             ref={listRef}
             role="tablist"
-            aria-label="연도 선택"
+            aria-label={yearsLabel}
             aria-orientation={row ? "horizontal" : "vertical"}
             onKeyDown={onKeyDown}
             className="flex w-max items-end gap-4 md:absolute md:top-1/2 md:right-0 md:flex-col"

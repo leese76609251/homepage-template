@@ -8,6 +8,7 @@
  * - 행 어디를 눌러도 문의 상세로 이동합니다(제목 링크를 행 전체로 넓힘). 체크박스는 그 위에 따로 눌립니다.
  * - 선택 삭제: 체크한 행을 확인 창을 거쳐 삭제합니다. 목록이 바뀌면 부모가 key를 바꿔 선택을 비웁니다.
  * - 화면이 좁으면 표만 가로로 스크롤됩니다.
+ * - 언어: 문의를 접수한 화면의 언어(한국어·영어)입니다. 답변 언어를 정할 때 참고합니다.
  */
 import Link from "next/link";
 import { useState, useTransition, type ReactNode } from "react";
@@ -55,7 +56,7 @@ export function InquiryTable({ items, total, pageSize, emptyText, pagination }: 
   return (
     <>
       <div className="overflow-x-auto">
-        <table className="w-full min-w-[1300px] table-fixed text-left">
+        <table className="w-full min-w-[1380px] table-fixed text-left">
           <caption className="sr-only">문의 목록 (행을 누르면 상세로 이동)</caption>
           <thead className="border-b border-default bg-subtle">
             <tr className="h-14">
@@ -69,6 +70,7 @@ export function InquiryTable({ items, total, pageSize, emptyText, pagination }: 
                 />
               </th>
               <th scope="col" className={cn(th, "w-22")}>번호</th>
+              <th scope="col" className={cn(th, "w-20")}>언어</th>
               <th scope="col" className={cn(th, "w-36")}>문의 유형</th>
               <th scope="col" className={cn(th, "w-51")}>회사명</th>
               <th scope="col" className={cn(th, "w-31")}>담당자</th>
@@ -97,6 +99,7 @@ export function InquiryTable({ items, total, pageSize, emptyText, pagination }: 
                     />
                   </td>
                   <td className={cn(td, "text-caption text-tertiary")}>{item.id}</td>
+                  <td className={cn(td, "text-caption text-secondary")}>{item.localeName}</td>
                   <td className={cn(td, "truncate text-label-s text-accent")}>{item.typeLabel}</td>
                   <td className={cn(td, "truncate text-body-s text-primary")}>{item.company}</td>
                   <td className={cn(td, "truncate text-caption text-secondary")}>{item.name}</td>
@@ -118,7 +121,7 @@ export function InquiryTable({ items, total, pageSize, emptyText, pagination }: 
             })}
             {items.length === 0 && (
               <tr>
-                <td colSpan={9} className="px-6 py-20 text-center text-body-s text-tertiary">
+                <td colSpan={10} className="px-6 py-20 text-center text-body-s text-tertiary">
                   {emptyText}
                 </td>
               </tr>

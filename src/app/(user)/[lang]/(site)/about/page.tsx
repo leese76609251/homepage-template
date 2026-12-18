@@ -5,8 +5,14 @@ import { NumbersSection } from "@/components/user/about/NumbersSection";
 import { OverviewSection } from "@/components/user/about/OverviewSection";
 import { VisionSection } from "@/components/user/about/VisionSection";
 import { ContactBanner } from "@/components/user/ContactBanner";
+import { USER_ROUTES } from "@/constants/routes";
+import { pageMetadata } from "@/lib/i18n/metadata";
+import { getMessages } from "@/lib/i18n/server";
 
-export const metadata: Metadata = { title: "회사소개" };
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getMessages();
+  return pageMetadata({ path: USER_ROUTES.about, title: t.nav.about, description: t.about.description });
+}
 
 // 회사소개 — Figma '회사소개' 프레임 (Overview → Image → Company Info → Numbers → Vision → History → Contact)
 // Sub Visual이 없는 페이지입니다: 헤더는 처음부터 Light(Header의 SOLID_ROUTES), h1은 Overview 제목이 겸합니다.

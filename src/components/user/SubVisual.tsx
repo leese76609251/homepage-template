@@ -11,8 +11,9 @@
  * - 브레드크럼은 HOME / {title}입니다. 중간 단계가 필요하면 breadcrumb로 넘깁니다.
  */
 import Image from "next/image";
-import Link from "next/link";
+import { LocaleLink } from "@/components/common/LocaleLink";
 import { USER_ROUTES } from "@/constants/routes";
+import { getMessages } from "@/lib/i18n/server";
 import { Parallax } from "@/lib/motion";
 
 export interface SubVisualProps {
@@ -24,7 +25,8 @@ export interface SubVisualProps {
   breadcrumb?: readonly { label: string; href: string }[];
 }
 
-export function SubVisual({ title, description, image, breadcrumb = [] }: SubVisualProps) {
+export async function SubVisual({ title, description, image, breadcrumb = [] }: SubVisualProps) {
+  const { common } = await getMessages();
   return (
     <div className="relative isolate flex min-h-[70svh] flex-col justify-end overflow-hidden bg-inverse-subtle px-gutter pt-header pb-16 md:min-h-[480px] md:pb-20 lg:h-[560px] lg:pb-24">
       {image && (
@@ -36,19 +38,19 @@ export function SubVisual({ title, description, image, breadcrumb = [] }: SubVis
       <div aria-hidden className="absolute inset-0 -z-10 bg-linear-to-b from-gray-950/80 to-gray-950/10" />
 
       <div className="flex flex-col items-start gap-4 md:gap-6">
-        <nav aria-label="현재 위치">
+        <nav aria-label={common.breadcrumb}>
           <ol className="flex flex-wrap items-center gap-2 text-caption text-inverse-secondary">
             <li>
-              <Link href={USER_ROUTES.home} className="transition-colors hover:text-inverse">
+              <LocaleLink href={USER_ROUTES.home} className="transition-colors hover:text-inverse">
                 HOME
-              </Link>
+              </LocaleLink>
             </li>
             {breadcrumb.map((item) => (
               <li key={item.href} className="flex items-center gap-2">
                 <span aria-hidden>/</span>
-                <Link href={item.href} className="transition-colors hover:text-inverse">
+                <LocaleLink href={item.href} className="transition-colors hover:text-inverse">
                   {item.label}
-                </Link>
+                </LocaleLink>
               </li>
             ))}
             <li className="flex items-center gap-2">

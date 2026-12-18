@@ -6,7 +6,7 @@
  *
  * 홈 링크로 렌더링합니다(href·label로 바꿀 수 있음). 실제 브랜드 적용 시 Mark·Wordmark를 SVG 로고로 교체합니다.
  */
-import Link from "next/link";
+import { LocaleLink } from "@/components/common/LocaleLink";
 import { USER_ROUTES } from "@/constants/routes";
 import { cn } from "@/lib/cn";
 
@@ -21,7 +21,7 @@ interface LogoProps {
 
 export function Logo({ color = "default", href = USER_ROUTES.home, label = "LEESE 홈", className }: LogoProps) {
   return (
-    <Link href={href} aria-label={label} className={cn("inline-flex shrink-0 items-center gap-2.5", className)}>
+    <LocaleLink href={href} aria-label={label} className={cn("inline-flex shrink-0 items-center gap-2.5", className)}>
       <span aria-hidden className="size-6 rounded-tr-[14px] rounded-bl-[14px] bg-accent lg:size-7" />
       <span
         aria-hidden
@@ -32,6 +32,6 @@ export function Logo({ color = "default", href = USER_ROUTES.home, label = "LEES
       >
         LEESE
       </span>
-    </Link>
+    </LocaleLink>
   );
 }

@@ -7,24 +7,36 @@
  * - 번호는 현재 페이지를 가운데에 두고 최대 5개를 보여 줍니다. 첫·마지막 페이지에서는 이전·다음이 비활성입니다.
  * - 페이지가 1개뿐이면 아무것도 그리지 않습니다.
  * - scroll={false}: 페이지 맨 위로 튀지 않습니다. 목록 시작으로 올리는 일은 BoardScrollAnchor가 맡습니다.
+ * - labels: 스크린 리더 문구. 생략하면 한국어입니다(관리자). 사용자 화면은 messages의 news.pagination을 넘깁니다.
  */
-import Link from "next/link";
 import { Icon } from "@/components/common/Icon";
+import { LocaleLink } from "@/components/common/LocaleLink";
 import { cn } from "@/lib/cn";
 
 const VISIBLE_PAGES = 5;
+
+export interface PaginationLabels {
+  label: string;
+  prev: string;
+  next: string;
+  /** 번호 앞에 읽는 말 ("페이지 3") */
+  page: string;
+}
+
+const KO_LABELS: PaginationLabels = { label: "페이지", prev: "이전 페이지", next: "다음 페이지", page: "페이지 " };
 
 export interface PaginationProps {
   page: number;
   totalPages: number;
   getHref: (page: number) => string;
+  labels?: PaginationLabels;
   className?: string;
 }
 
 const itemClass = "flex size-10 items-center justify-center rounded-full text-label-m transition-colors duration-300";
 const arrowClass = cn(itemClass, "border border-default");
 
-export function Pagination({ page, totalPages, getHref, className }: PaginationProps) {
+export function Pagination({ page, totalPages, getHref, labels = KO_LABELS, className }: PaginationProps) {
   if (totalPages <= 1) return null;
 
   const start = Math.max(1, Math.min(page - Math.floor(VISIBLE_PAGES / 2), totalPages - VISIBLE_PAGES + 1));
@@ -37,31 +49,31 @@ export function Pagination({ page, totalPages, getHref, className }: PaginationP
         <span className="sr-only">{label}</span>
       </span>
     ) : (
-      <Link href={getHref(target)} scroll={false} className={cn(arrowClass, "text-primary hover:bg-muted")}>
+      <LocaleLink href={getHref(target)} scroll={false} className={cn(arrowClass, "text-primary hover:bg-muted")}>
         <Icon name={icon} className="size-5" />
         <span className="sr-only">{label}</span>
-      </Link>
+      </LocaleLink>
     );
 
   return (
-    <nav aria-label="페이지" className={cn("flex items-center gap-2", className)}>
-      {arrow(page - 1, "chevron_left", "이전 페이지")}
+    <nav aria-label={labels.label} className={cn("flex items-center gap-2", className)}>
+      {arrow(page - 1, "chevron_left", labels.prev)}
       <ol className="flex items-center gap-1 sm:gap-2">
         {pages.map((p) => (
           <li key={p}>
-            <Link
+            <LocaleLink
               href={getHref(p)}
               scroll={false}
               aria-current={p === page ? "page" : undefined}
               className={cn(itemClass, p === page ? "bg-inverse text-inverse" : "text-secondary hover:bg-muted")}
             >
-              <span className="sr-only">페이지 </span>
+              <span className="sr-only">{labels.page}</span>
               {p}
-            </Link>
+            </LocaleLink>
           </li>
         ))}
       </ol>
-      {arrow(page + 1, "chevron_right", "다음 페이지")}
+      {arrow(page + 1, "chevron_right", labels.next)}
     </nav>
   );
 }

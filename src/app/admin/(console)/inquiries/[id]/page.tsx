@@ -8,7 +8,7 @@ import { StatusBadge } from "@/components/admin/StatusBadge";
 import { Button } from "@/components/common/Button";
 import { getInquiryStatus, getInquiryTypeLabel } from "@/constants/inquiry";
 import { ADMIN_ROUTES } from "@/constants/routes";
-import { getInquiryDetail } from "@/lib/admin/inquiries";
+import { getInquiryDetail, getInquiryLocaleName } from "@/lib/admin/inquiries";
 import { requireAdmin } from "@/lib/admin/session";
 import { cn } from "@/lib/cn";
 import { formatKstDateTime } from "@/lib/date";
@@ -30,10 +30,12 @@ export default async function AdminInquiryDetailPage({ params }: PageProps<"/adm
   const { inquiry, events } = detail;
   const status = getInquiryStatus(inquiry.status);
   const receivedAt = formatKstDateTime(inquiry.created_at);
+  const localeName = getInquiryLocaleName(inquiry.locale);
   const mailto = `mailto:${inquiry.email}?subject=${encodeURIComponent(`Re: ${inquiry.title}`)}`;
 
   const infoRows: { label: string; value: ReactNode }[] = [
     { label: "문의 유형", value: getInquiryTypeLabel(inquiry.type) },
+    { label: "접수 언어", value: `${localeName} 홈페이지` },
     { label: "회사명", value: inquiry.company ?? "-" },
     { label: "담당자", value: inquiry.name },
     {
@@ -58,7 +60,7 @@ export default async function AdminInquiryDetailPage({ params }: PageProps<"/adm
 
   const timeline = [
     ...events.map((event) => ({ key: `e${event.id}`, at: event.created_at, message: event.message })),
-    { key: "received", at: inquiry.created_at, message: "문의 접수 (홈페이지 문의하기)" },
+    { key: "received", at: inquiry.created_at, message: `문의 접수 (${localeName} 홈페이지 문의하기)` },
   ];
 
   return (

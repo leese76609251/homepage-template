@@ -6,7 +6,7 @@
  *   save(result.data);
  *
  * - 글자 수 제한은 폼의 maxLength와 같게 유지합니다(INQUIRY_LIMITS).
- * - 오류 문구는 그대로 화면에 표시됩니다.
+ * - 오류 문구는 그대로 화면에 표시됩니다. 문구는 messages의 contact.form.errors를 넘겨받습니다(이 파일은 폼에서도 불러오므로 문구 전체를 가져오지 않음).
  */
 import { INQUIRY_TYPES, type InquiryTypeId } from "@/constants/inquiry";
 
@@ -35,7 +35,17 @@ const PHONE_PATTERN = /^[\d+\-\s()]+$/;
 
 const text = (formData: FormData, name: InquiryField) => String(formData.get(name) ?? "").trim();
 
-export function validateInquiry(formData: FormData): InquiryValidation {
+/** 언어별 오류 문구 (messages/{ko,en}/contact.ts form.errors) */
+export type InquiryErrorText = Record<
+  | "type" | "companyMax" | "name" | "nameMax" | "phone" | "phoneInvalid" | "email" | "emailInvalid"
+  | "title" | "titleMax" | "message" | "messageMax" | "agree",
+  string
+>;
+
+/** "{max}자 이내" → 실제 제한 글자 수 */
+const withMax = (template: string, max: number) => template.replace("{max}", max.toLocaleString("en-US"));
+
+export function validateInquiry(formData: FormData, t: InquiryErrorText): InquiryValidation {
   const errors: Partial<Record<InquiryField, string>> = {};
   const type = text(formData, "type");
   const company = text(formData, "company");
@@ -46,29 +56,28 @@ export function validateInquiry(formData: FormData): InquiryValidation {
   const message = text(formData, "message");
   const phoneDigits = phone.replace(/\D/g, "").length;
 
-  if (!INQUIRY_TYPES.some((t) => t.id === type)) errors.type = "문의 유형을 선택해 주세요.";
+  if (!INQUIRY_TYPES.some((t) => t.id === type)) errors.type = t.type;
   if (company.length > INQUIRY_LIMITS.company)
-    errors.company = `회사명은 ${INQUIRY_LIMITS.company}자 이내로 입력해 주세요.`;
+    errors.company = withMax(t.companyMax, INQUIRY_LIMITS.company);
 
-  if (!name) errors.name = "담당자명을 입력해 주세요.";
-  else if (name.length > INQUIRY_LIMITS.name) errors.name = `담당자명은 ${INQUIRY_LIMITS.name}자 이내로 입력해 주세요.`;
+  if (!name) errors.name = t.name;
+  else if (name.length > INQUIRY_LIMITS.name) errors.name = withMax(t.nameMax, INQUIRY_LIMITS.name);
 
-  if (!phone) errors.phone = "연락처를 입력해 주세요.";
+  if (!phone) errors.phone = t.phone;
   else if (!PHONE_PATTERN.test(phone) || phoneDigits < 8 || phoneDigits > 15 || phone.length > INQUIRY_LIMITS.phone)
-    errors.phone = "연락처를 정확히 입력해 주세요. (예: 010-1234-5678)";
+    errors.phone = t.phoneInvalid;
 
-  if (!email) errors.email = "이메일을 입력해 주세요.";
+  if (!email) errors.email = t.email;
   else if (!EMAIL_PATTERN.test(email) || email.length > INQUIRY_LIMITS.email)
-    errors.email = "이메일 주소를 정확히 입력해 주세요. (예: name@company.com)";
+    errors.email = t.emailInvalid;
 
-  if (!title) errors.title = "제목을 입력해 주세요.";
-  else if (title.length > INQUIRY_LIMITS.title) errors.title = `제목은 ${INQUIRY_LIMITS.title}자 이내로 입력해 주세요.`;
+  if (!title) errors.title = t.title;
+  else if (title.length > INQUIRY_LIMITS.title) errors.title = withMax(t.titleMax, INQUIRY_LIMITS.title);
 
-  if (!message) errors.message = "문의 내용을 입력해 주세요.";
-  else if (message.length > INQUIRY_LIMITS.message)
-    errors.message = `문의 내용은 ${INQUIRY_LIMITS.message.toLocaleString("ko-KR")}자 이내로 입력해 주세요.`;
+  if (!message) errors.message = t.message;
+  else if (message.length > INQUIRY_LIMITS.message) errors.message = withMax(t.messageMax, INQUIRY_LIMITS.message);
 
-  if (formData.get("agree") !== "on") errors.agree = "개인정보 수집 및 이용에 동의해 주세요.";
+  if (formData.get("agree") !== "on") errors.agree = t.agree;
 
   if (Object.keys(errors).length > 0) return { ok: false, fieldErrors: errors };
   return {
